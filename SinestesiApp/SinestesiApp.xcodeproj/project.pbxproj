@@ -48,16 +48,6 @@
 			path = SinestesiApp;
 			sourceTree = "<group>";
 		};
-		11C53B082F7AE72C005C6FA1 /* SinestesiAppTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SinestesiAppTests;
-			sourceTree = "<group>";
-		};
-		11C53B122F7AE72C005C6FA1 /* SinestesiAppUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = SinestesiAppUITests;
-			sourceTree = "<group>";
-		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -89,8 +79,6 @@
 			isa = PBXGroup;
 			children = (
 				11C53AF12F7AE72A005C6FA1 /* SinestesiApp */,
-				11C53B082F7AE72C005C6FA1 /* SinestesiAppTests */,
-				11C53B122F7AE72C005C6FA1 /* SinestesiAppUITests */,
 				11C53AF02F7AE72A005C6FA1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -143,9 +131,6 @@
 			dependencies = (
 				11C53B072F7AE72C005C6FA1 /* PBXTargetDependency */,
 			);
-			fileSystemSynchronizedGroups = (
-				11C53B082F7AE72C005C6FA1 /* SinestesiAppTests */,
-			);
 			name = SinestesiAppTests;
 			packageProductDependencies = (
 			);
@@ -165,9 +150,6 @@
 			);
 			dependencies = (
 				11C53B112F7AE72C005C6FA1 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				11C53B122F7AE72C005C6FA1 /* SinestesiAppUITests */,
 			);
 			name = SinestesiAppUITests;
 			packageProductDependencies = (
@@ -293,8 +275,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -325,8 +306,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (

@@ -14,8 +14,6 @@ class SynesthesiaScene: SKScene {
     var particle = SKEmitterNode(fileNamed: "SquareParticle")
     
     override func didMove(to view: SKView) {
-        //        addCircle(shapeColor: .white)
-        //        addSquare(shapeColor: .blue)
         createShape()
         if let objectName = scene?.childNode(withName:"1"){
 
@@ -25,8 +23,21 @@ class SynesthesiaScene: SKScene {
 
 
         }
+        
+        if let pulse = scene?.childNode(withName: "1"){
+            pulseObject(pulseUbject: pulse, duration: 1.0)
+        }
     }
     
+
+    func pulseObject(pulseUbject: SKNode, duration: Double ){
+
+        let pulseUp = SKAction.scale(to: 5.0, duration: duration)
+        let pulseDown = SKAction.scale(to: 2.0, duration: duration)
+        let pulse = SKAction.sequence([pulseUp, pulseDown])
+        let repeatPulse = SKAction.repeatForever(pulse)
+        pulseUbject.run(repeatPulse)
+    }
     func createShape() {
         let (dx, dy) = randomDirection()
         let object = ObjectsModel(shape: square, shapeColor: .red, size: CGSize(width: 40, height: 40), initialPosition: CGPoint(x: size.width/2, y:size.height/2), isPulsing: false, isMoving: false, dx: dx, dy: dy)

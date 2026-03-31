@@ -11,23 +11,13 @@ class SynesthesiaScene: SKScene {
     var circle = SKShapeNode(circleOfRadius: 70)
     var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
     
-    var dx: CGFloat = 0
-    var dy: CGFloat = 0
-    
-    
     override func didMove(to view: SKView) {
-        addCircle(shapeColor: .white)
-        addSquare(shapeColor: .blue)
-        circle.run(SKAction.move(by: CGVector(dx: 20, dy: 20), duration: 5))
-        
-        dx = CGFloat.random(in: 0...size.width)
-        dy = CGFloat.random(in: 0...size.height)
-        
-        let moveF = SKAction.move(by: CGVector(dx: dx, dy: dy), duration: 2.0)
-        let moveB = SKAction.move(by: CGVector(dx: -dx, dy: -dy), duration: 2.0)
-        let moveBF = SKAction.sequence([moveF, moveB])
-        let repeatM = SKAction.repeatForever(moveBF)
-        square.run(repeatM)
+//        addCircle(shapeColor: .white)
+//        addSquare(shapeColor: .blue)
+        createShape()
+        if let objectName = scene?.childNode(withName:"1"){
+            move(object: objectName, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0)
+        }
     }
     
     
@@ -36,16 +26,16 @@ class SynesthesiaScene: SKScene {
         circle.name = "circle"
         circle.fillColor = shapeColor
         circle.position = CGPoint(x: size.width/2, y:size.height/2)
-        
-        
-        
-        
         addChild(circle)
-        
     }
     
-    func move(){
+    func move(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double){
         
+        let moveF = SKAction.move(by: CGVector(dx: dx, dy: dy), duration: durationF)
+        let moveB = SKAction.move(by: CGVector(dx: -dx, dy: -dy), duration: durationB)
+        let moveBF = SKAction.sequence([moveF, moveB])
+        let repeatM = SKAction.repeatForever(moveBF)
+        object.run(repeatM)
     }
     
     func addSquare(shapeColor: UIColor){
@@ -54,6 +44,24 @@ class SynesthesiaScene: SKScene {
         square.position = CGPoint(x: size.width/2, y:size.height/2)
         addChild(square)
         
+    }
+    
+    func createShape() {
+        let (dx, dy) = randomDirection()
+        let object = ObjectsModel(shape: square, color: .red, size: CGSize(width: 40, height: 40), initialPosition: CGPoint(x: size.width/2, y:size.height/2), isPulsing: false, isMoving: false, dx: dx, dy: dy)
+        object.name = "1"
+        object.position = object.initialPosition
+        addChild(object)
+        
+//        move(object: object.shape, dx: object.dx!, dy: object.dy!, durationF: 2.0, durationB: 2.0)
+    }
+    
+    func randomDirection() -> (CGFloat, CGFloat) {
+
+        let dx = CGFloat.random(in: 0...size.width)
+        let dy = CGFloat.random(in: 0...size.width)
+        
+        return (dx, dy)
     }
 }
 

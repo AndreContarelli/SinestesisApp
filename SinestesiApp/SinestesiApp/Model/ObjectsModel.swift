@@ -10,7 +10,7 @@ import SpriteKit
 class ObjectsModel: SKNode {
     
     let shape: SKShapeNode
-    let color: UIColor
+    let shapeColor: UIColor
     let size: CGSize
     let initialPosition: CGPoint
     let isPulsing: Bool
@@ -18,9 +18,9 @@ class ObjectsModel: SKNode {
     let dx: CGFloat?
     let dy: CGFloat?
     
-    init(shape: SKShapeNode, color: UIColor, size: CGSize, initialPosition: CGPoint, isPulsing: Bool, isMoving: Bool, dx: CGFloat?, dy: CGFloat?) {
+    init(shape: SKShapeNode, shapeColor: UIColor, size: CGSize, initialPosition: CGPoint, isPulsing: Bool, isMoving: Bool, dx: CGFloat?, dy: CGFloat?) {
         self.shape = shape
-        self.color = color
+        self.shapeColor = shapeColor
         self.size = size
         self.initialPosition = initialPosition
         self.isPulsing = isPulsing

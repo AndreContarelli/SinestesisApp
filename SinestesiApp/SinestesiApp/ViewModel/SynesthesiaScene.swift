@@ -14,19 +14,24 @@ class SynesthesiaScene: SKScene {
     override func didMove(to view: SKView) {
 //        addCircle(shapeColor: .white)
 //        addSquare(shapeColor: .blue)
+        
         createShape()
         if let objectName = scene?.childNode(withName:"1"){
             move(object: objectName, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0)
         }
+        
+        if let pulse = scene?.childNode(withName: "1"){
+            pulseObject(pulseUbject: pulse, duration: 1.0)
+        }
     }
     
-    
-    func addCircle(shapeColor: UIColor){
-        
-        circle.name = "circle"
-        circle.fillColor = shapeColor
-        circle.position = CGPoint(x: size.width/2, y:size.height/2)
-        addChild(circle)
+    func pulseObject(pulseUbject: SKNode, duration: Double ){
+
+        let pulseUp = SKAction.scale(to: 5.0, duration: duration)
+        let pulseDown = SKAction.scale(to: 2.0, duration: duration)
+        let pulse = SKAction.sequence([pulseUp, pulseDown])
+        let repeatPulse = SKAction.repeatForever(pulse)
+        pulseUbject.run(repeatPulse)
     }
     
     func move(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double){

@@ -8,16 +8,20 @@
 import SpriteKit
 
 class SynesthesiaScene: SKScene {
+    
     var circle = SKShapeNode(circleOfRadius: 70)
     var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
+    var particle = SKEmitterNode(fileNamed: "SquareParticle")
     
     override func didMove(to view: SKView) {
-//        addCircle(shapeColor: .white)
-//        addSquare(shapeColor: .blue)
-        
         createShape()
         if let objectName = scene?.childNode(withName:"1"){
-            move(object: objectName, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0)
+
+            linearMove(object: objectName, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0)
+            circlularMove(object: objectName, duration: 2.0)
+            parabolicMove(object: objectName, duration: 2.0)
+
+
         }
         
         if let pulse = scene?.childNode(withName: "1"){
@@ -25,6 +29,7 @@ class SynesthesiaScene: SKScene {
         }
     }
     
+
     func pulseObject(pulseUbject: SKNode, duration: Double ){
 
         let pulseUp = SKAction.scale(to: 5.0, duration: duration)
@@ -33,8 +38,43 @@ class SynesthesiaScene: SKScene {
         let repeatPulse = SKAction.repeatForever(pulse)
         pulseUbject.run(repeatPulse)
     }
+    func createShape() {
+        let (dx, dy) = randomDirection()
+        let object = ObjectsModel(shape: square, shapeColor: .red, size: CGSize(width: 40, height: 40), initialPosition: CGPoint(x: size.width/2, y:size.height/2), isPulsing: false, isMoving: false, dx: dx, dy: dy)
+        object.name = "1"
+        object.shape.fillColor = object.shapeColor
+        object.position = object.initialPosition
+        object.physicsBody?.affectedByGravity = false
+
+        addParticle(particle: particle!, object: object)
+
+        
+        // Adiciona limite de tela para a sprite não ir pra fora
+        let safeFrame = self.frame
+        
+        let minX = safeFrame.minX + object.size.width / 2
+        let maxX = safeFrame.maxX - object.size.width / 2
+        let minY = safeFrame.minY + object.size.height / 2
+        let maxY = safeFrame.maxY - object.size.height / 2
+        
+        // range da tela
+        let rangeX = SKRange(lowerLimit: minX, upperLimit: maxX)
+        let rangeY = SKRange(lowerLimit: minY, upperLimit: maxY)
+        
+        object.constraints = [SKConstraint.positionX(rangeX, y: rangeY)]
+        
+
+        addChild(object)
+    }
     
-    func move(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double){
+    func addParticle(particle: SKEmitterNode, object: ObjectsModel){
+        particle.position = object.position
+        addChild(particle)
+    }
+    
+    //MARK: - Moviment Functions
+    
+    func linearMove(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double){
         
         let moveF = SKAction.move(by: CGVector(dx: dx, dy: dy), duration: durationF)
         let moveB = SKAction.move(by: CGVector(dx: -dx, dy: -dy), duration: durationB)
@@ -43,30 +83,26 @@ class SynesthesiaScene: SKScene {
         object.run(repeatM)
     }
     
-    func addSquare(shapeColor: UIColor){
-        
-        square.fillColor = shapeColor
-        square.position = CGPoint(x: size.width/2, y:size.height/2)
-        addChild(square)
-        
-    }
-    
-    func createShape() {
-        let (dx, dy) = randomDirection()
-        let object = ObjectsModel(shape: square, color: .red, size: CGSize(width: 40, height: 40), initialPosition: CGPoint(x: size.width/2, y:size.height/2), isPulsing: false, isMoving: false, dx: dx, dy: dy)
-        object.name = "1"
-        object.position = object.initialPosition
-        addChild(object)
-        
-//        move(object: object.shape, dx: object.dx!, dy: object.dy!, durationF: 2.0, durationB: 2.0)
-    }
-    
     func randomDirection() -> (CGFloat, CGFloat) {
-
+        
         let dx = CGFloat.random(in: 0...size.width)
         let dy = CGFloat.random(in: 0...size.width)
         
         return (dx, dy)
+    }
+
+    func circlularMove(object: SKNode, duration: Double) {
+        let spin = SKAction.rotate(byAngle: CGFloat.pi * 2, duration: duration)
+        let loop = SKAction.repeatForever(spin)
+        
+        object.run(loop)
+
+    }
+    
+    func parabolicMove(object: SKNode, duration: Double) {
+        let circle = UIBezierPath(roundedRect: CGRectMake((self.frame.width/2), CGRectGetMidY(self.frame), 120, 120), cornerRadius: 200)
+        let circularMove = SKAction.follow(circle.cgPath, asOffset: false, orientToPath: true, duration: 5)
+        object.run(SKAction.repeatForever(circularMove))
     }
 }
 

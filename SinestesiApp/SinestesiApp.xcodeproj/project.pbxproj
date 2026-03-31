@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		33D2B8ED2F7C421D00358F33 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 33D2B8EB2F7C421D00358F33 /* Assets.xcassets */; };
+		33D2B8EE2F7C421D00358F33 /* SquareParticle.sks in Resources */ = {isa = PBXBuildFile; fileRef = 33D2B8EC2F7C421D00358F33 /* SquareParticle.sks */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		11C53B062F7AE72C005C6FA1 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +32,8 @@
 		11C53AEF2F7AE72A005C6FA1 /* SinestesiApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SinestesiApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11C53B052F7AE72C005C6FA1 /* SinestesiAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SinestesiAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		11C53B0F2F7AE72C005C6FA1 /* SinestesiAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SinestesiAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		33D2B8EB2F7C421D00358F33 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		33D2B8EC2F7C421D00358F33 /* SquareParticle.sks */ = {isa = PBXFileReference; lastKnownFileType = file.sks; path = SquareParticle.sks; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -78,6 +85,8 @@
 		11C53AE62F7AE72A005C6FA1 = {
 			isa = PBXGroup;
 			children = (
+				33D2B8EB2F7C421D00358F33 /* Assets.xcassets */,
+				33D2B8EC2F7C421D00358F33 /* SquareParticle.sks */,
 				11C53AF12F7AE72A005C6FA1 /* SinestesiApp */,
 				11C53AF02F7AE72A005C6FA1 /* Products */,
 			);
@@ -207,6 +216,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				33D2B8ED2F7C421D00358F33 /* Assets.xcassets in Resources */,
+				33D2B8EE2F7C421D00358F33 /* SquareParticle.sks in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

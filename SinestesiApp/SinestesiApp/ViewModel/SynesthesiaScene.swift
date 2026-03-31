@@ -11,14 +11,19 @@ class SynesthesiaScene: SKScene {
     
     var circle = SKShapeNode(circleOfRadius: 70)
     var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
+    var particle = SKEmitterNode(fileNamed: "SquareParticle")
     
     override func didMove(to view: SKView) {
         //        addCircle(shapeColor: .white)
         //        addSquare(shapeColor: .blue)
         createShape()
         if let objectName = scene?.childNode(withName:"1"){
+
+            move(object: objectName, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0, particle: particle!)
+
             linearMove(object: objectName, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0)
             circlularMove(object: objectName, duration: 2.0)
+
         }
     }
     
@@ -31,6 +36,19 @@ class SynesthesiaScene: SKScene {
         addChild(circle)
     }
     
+
+    func move(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double, particle: SKEmitterNode){
+        
+        let moveF = SKAction.move(by: CGVector(dx: dx, dy: dy), duration: durationF)
+        let moveB = SKAction.move(by: CGVector(dx: -dx, dy: -dy), duration: durationB)
+        let moveBF = SKAction.sequence([moveF, moveB])
+        let repeatM = SKAction.repeatForever(moveBF)
+        object.run(repeatM)
+        particle.run(repeatM)
+    }
+    
+
+
     func addSquare(shapeColor: UIColor){
         
         square.fillColor = shapeColor
@@ -45,6 +63,9 @@ class SynesthesiaScene: SKScene {
         object.name = "1"
         object.shape.fillColor = object.shapeColor
         object.position = object.initialPosition
+
+        addParticle(particle: particle!, object: object)
+
         
         // Adiciona limite de tela para a sprite não ir pra fora
         let safeFrame = self.frame
@@ -60,6 +81,7 @@ class SynesthesiaScene: SKScene {
         
         object.constraints = [SKConstraint.positionX(rangeX, y: rangeY)]
         
+
         addChild(object)
     }
     
@@ -82,11 +104,17 @@ class SynesthesiaScene: SKScene {
         return (dx, dy)
     }
     
+
+    func addParticle(particle: SKEmitterNode, object: ObjectsModel){
+        particle.position = object.position
+        addChild(particle)
+    }
     func circlularMove(object: SKNode, duration: Double) {
         let spin = SKAction.rotate(byAngle: CGFloat.pi * 2, duration: duration)
         let loop = SKAction.repeatForever(spin)
         
         object.run(loop)
+
     }
 }
 

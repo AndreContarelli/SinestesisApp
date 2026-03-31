@@ -19,42 +19,12 @@ class SynesthesiaScene: SKScene {
         createShape()
         if let objectName = scene?.childNode(withName:"1"){
 
-            move(object: objectName, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0, particle: particle!)
-
             linearMove(object: objectName, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0)
             circlularMove(object: objectName, duration: 2.0)
+            parabolicMove(object: objectName, duration: 2.0)
+
 
         }
-    }
-    
-    
-    func addCircle(shapeColor: UIColor){
-        
-        circle.name = "circle"
-        circle.fillColor = shapeColor
-        circle.position = CGPoint(x: size.width/2, y:size.height/2)
-        addChild(circle)
-    }
-    
-
-    func move(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double, particle: SKEmitterNode){
-        
-        let moveF = SKAction.move(by: CGVector(dx: dx, dy: dy), duration: durationF)
-        let moveB = SKAction.move(by: CGVector(dx: -dx, dy: -dy), duration: durationB)
-        let moveBF = SKAction.sequence([moveF, moveB])
-        let repeatM = SKAction.repeatForever(moveBF)
-        object.run(repeatM)
-        particle.run(repeatM)
-    }
-    
-
-
-    func addSquare(shapeColor: UIColor){
-        
-        square.fillColor = shapeColor
-        square.position = CGPoint(x: size.width/2, y:size.height/2)
-        addChild(square)
-        
     }
     
     func createShape() {
@@ -63,6 +33,7 @@ class SynesthesiaScene: SKScene {
         object.name = "1"
         object.shape.fillColor = object.shapeColor
         object.position = object.initialPosition
+        object.physicsBody?.affectedByGravity = false
 
         addParticle(particle: particle!, object: object)
 
@@ -85,6 +56,11 @@ class SynesthesiaScene: SKScene {
         addChild(object)
     }
     
+    func addParticle(particle: SKEmitterNode, object: ObjectsModel){
+        particle.position = object.position
+        addChild(particle)
+    }
+    
     //MARK: - Moviment Functions
     
     func linearMove(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double){
@@ -103,18 +79,19 @@ class SynesthesiaScene: SKScene {
         
         return (dx, dy)
     }
-    
 
-    func addParticle(particle: SKEmitterNode, object: ObjectsModel){
-        particle.position = object.position
-        addChild(particle)
-    }
     func circlularMove(object: SKNode, duration: Double) {
         let spin = SKAction.rotate(byAngle: CGFloat.pi * 2, duration: duration)
         let loop = SKAction.repeatForever(spin)
         
         object.run(loop)
 
+    }
+    
+    func parabolicMove(object: SKNode, duration: Double) {
+        let circle = UIBezierPath(roundedRect: CGRectMake((self.frame.width/2), CGRectGetMidY(self.frame), 120, 120), cornerRadius: 200)
+        let circularMove = SKAction.follow(circle.cgPath, asOffset: false, orientToPath: true, duration: 5)
+        object.run(SKAction.repeatForever(circularMove))
     }
 }
 

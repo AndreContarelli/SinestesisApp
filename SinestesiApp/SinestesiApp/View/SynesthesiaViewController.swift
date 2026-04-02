@@ -9,11 +9,9 @@ import UIKit
 import SpriteKit
 
 class SynesthesiaViewController: UIViewController{
-
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        
         
         let skView = SKView(frame: self.view.bounds)
         self.view.addSubview(skView)
@@ -21,10 +19,7 @@ class SynesthesiaViewController: UIViewController{
         scene.scaleMode = .resizeFill
         skView.presentScene(scene)
     
-        
-        
     }
-    
 }
 
 #Preview{

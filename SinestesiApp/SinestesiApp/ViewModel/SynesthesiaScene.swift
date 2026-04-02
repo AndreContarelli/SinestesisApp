@@ -17,11 +17,12 @@ class SynesthesiaScene: SKScene {
     let frequencia: Float = 10
     let luminosidade: CGFloat = 10
     let temperatura: CGFloat = 10
+    var sensorsVM: SensorsViewModel = SensorsViewModel()
+    
     
     override func didMove(to view: SKView) {
         createShape()
     }
-    
     
     func pulseObject(pulseUbject: SKNode, duration: Double ){
         
@@ -33,20 +34,15 @@ class SynesthesiaScene: SKScene {
     }
     
     func createShape() {
+        let listObjs = sensorsVM.createObjects()
+        for i in 0..<listObjs.count {
+            
+            listObjs[i].position = listObjs[i].initialPosition
+            listObjs[i].shape.fillColor = listObjs[i].shapeColor
+            addChild(listObjs[i])
+        }
+        print(listObjs[0])
         
-        let (dx, dy) = randomDirection()
-        
-        let object = ObjectsModel(shape: square, shapeColor: .red, size: CGSize(width: 40, height: 40), initialPosition: CGPoint(x: size.width/2, y:size.height/2), isPulsing: false, isMoving: false, dx: dx, dy: dy)
-        object.shape.fillColor = object.shapeColor
-        object.position = object.initialPosition
-        object.physicsBody?.affectedByGravity = false
-        
-        addOptionObjct(object: object)
-        addSafeArea(object: object)
-        // Adiciona limite de tela para a sprite não ir pra fora
-        
-        
-        addChild(object)
     }
     
     func addSafeArea(object: ObjectsModel) {
@@ -115,6 +111,7 @@ class SynesthesiaScene: SKScene {
         object.run(SKAction.repeatForever(circularMove))
     }
 }
+
 
 
 

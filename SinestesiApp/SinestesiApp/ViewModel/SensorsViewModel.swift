@@ -20,7 +20,7 @@ class SensorsViewModel {
     var particuleName: String = ""
     let shape: SKShapeNode = SKShapeNode(circleOfRadius: 70)
     var objectList: [ObjectsModel] = []
-
+    
     var circle = SKShapeNode(circleOfRadius: 70)
     var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
     
@@ -28,7 +28,7 @@ class SensorsViewModel {
     //let speechSensor = SpeechSensor()
     // retorna:
     // FrequencyHigh, FrequencyMedium, FrequencyLow, Amplitude
-  
+    
     //Recebe o valor da frequencia e normaliza e retorna
     func normalizeFrequency(){
         frequencyHigh = (frequencyHigh * 10).rounded()
@@ -41,7 +41,7 @@ class SensorsViewModel {
     //Para a proporcao de frequency high, formas vao ser mais pontiagudas.
     //Para a proporcao de frequency medium, formas vão ser mais quadradas
     //Para a proporcao da frequency low, formas vao ser mais circulares
-
+    
     
     func createObjects() -> [ObjectsModel]{
         normalizeFrequency()
@@ -50,21 +50,21 @@ class SensorsViewModel {
         var list: [ObjectsModel] = []
         print("frequency:", frequencyHigh)
         var j = 0
-
+        
         for _ in 0..<Int(frequencyHigh){
             
-                        if(j == Int(color.count)){
+            if(j == Int(color.count)){
                 j = 0
             }
             //Tela fixa do iphone 12, trocar por algo responsivo futuramente
             let randomWidht = Int.random(in: 0...344)
             let randomHeight = Int.random(in: 0...844)
             let circle = SKShapeNode(circleOfRadius: 70)
-            list.append(ObjectsModel(shape: circle, shapeColor: color[j], size: CGSize(width: 40 * multiplicador, height: 40 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: false, isMoving: false, dx: nil, dy: nil))
-          
+            list.append(ObjectsModel(shape: circle, shapeColor: color[j], sizeObj: CGSize(width: 40 * multiplicador, height: 40 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: false, isMoving: false, dx: nil, dy: nil))
+            
             j += 1
         }
-
+        
         return list
     }
     

@@ -22,6 +22,7 @@ class SynesthesiaScene: SKScene {
     
     override func didMove(to view: SKView) {
         createShape()
+        
     }
     
     func pulseObject(pulseUbject: SKNode, duration: Double ){
@@ -39,6 +40,9 @@ class SynesthesiaScene: SKScene {
             
             listObjs[i].position = listObjs[i].initialPosition
             listObjs[i].shape.fillColor = listObjs[i].shapeColor
+            listObjs[i].setScale(CGFloat(sensorsVM.multiplicador))
+            addOptionObjct(object: listObjs[i])
+            addSafeArea(object: listObjs[i])
             addChild(listObjs[i])
         }
         print(listObjs[0])
@@ -48,10 +52,10 @@ class SynesthesiaScene: SKScene {
     func addSafeArea(object: ObjectsModel) {
         let safeFrame = self.frame
         
-        let minX = safeFrame.minX + object.size.width / 2
-        let maxX = safeFrame.maxX - object.size.width / 2
-        let minY = safeFrame.minY + object.size.height / 2
-        let maxY = safeFrame.maxY - object.size.height / 2
+        let minX = safeFrame.minX + object.sizeObj.width
+        let maxX = safeFrame.maxX - object.sizeObj.width
+        let minY = safeFrame.minY + object.sizeObj.height
+        let maxY = safeFrame.maxY - object.sizeObj.height
         
         // range da tela
         let rangeX = SKRange(lowerLimit: minX, upperLimit: maxX)
@@ -62,11 +66,11 @@ class SynesthesiaScene: SKScene {
     
     func addOptionObjct(object: ObjectsModel){
         
-        addParticle(particle: particle!, object: object)
+//        addParticle(particle: particle!, object: object)
         
         linearMove(object: object, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0)
         circlularMove(object: object, duration: 2.0)
-        parabolicMove(object: object, duration: 2.0)
+//        parabolicMove(object: object, duration: 2.0)
         
         if object.isPulsing{
             pulseObject(pulseUbject: object, duration: 1.0)

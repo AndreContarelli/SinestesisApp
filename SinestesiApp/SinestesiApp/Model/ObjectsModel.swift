@@ -11,17 +11,17 @@ class ObjectsModel: SKNode {
     
     let shape: SKShapeNode
     let shapeColor: UIColor
-    let size: CGSize
+    let sizeObj: CGSize
     let initialPosition: CGPoint
     let isPulsing: Bool
     let isMoving: Bool
     let dx: CGFloat?
     let dy: CGFloat?
     
-    init(shape: SKShapeNode, shapeColor: UIColor, size: CGSize, initialPosition: CGPoint, isPulsing: Bool, isMoving: Bool, dx: CGFloat?, dy: CGFloat?) {
+    init(shape: SKShapeNode, shapeColor: UIColor, sizeObj: CGSize, initialPosition: CGPoint, isPulsing: Bool, isMoving: Bool, dx: CGFloat?, dy: CGFloat?) {
         self.shape = shape
         self.shapeColor = shapeColor
-        self.size = size
+        self.sizeObj = sizeObj
         self.initialPosition = initialPosition
         self.isPulsing = isPulsing
         self.isMoving = isMoving

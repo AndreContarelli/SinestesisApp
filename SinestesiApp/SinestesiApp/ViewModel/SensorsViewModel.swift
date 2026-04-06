@@ -52,7 +52,6 @@ class SensorsViewModel {
         var j = 0
         
         for _ in 0..<Int(frequencyHigh){
-            
             if(j == Int(color.count)){
                 j = 0
             }
@@ -64,7 +63,6 @@ class SensorsViewModel {
             
             j += 1
         }
-        
         return list
     }
     

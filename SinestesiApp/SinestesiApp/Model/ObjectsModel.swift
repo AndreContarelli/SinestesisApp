@@ -17,8 +17,10 @@ class ObjectsModel: SKNode {
     let isMoving: Bool
     let dx: CGFloat?
     let dy: CGFloat?
+    let frequencyValue: FrequencyValue
     
-    init(shape: SKShapeNode, shapeColor: UIColor, sizeObj: CGSize, initialPosition: CGPoint, isPulsing: Bool, isMoving: Bool, dx: CGFloat?, dy: CGFloat?) {
+    
+    init(shape: SKShapeNode, shapeColor: UIColor, sizeObj: CGSize, initialPosition: CGPoint, isPulsing: Bool, isMoving: Bool, dx: CGFloat?, dy: CGFloat?, frequencyValue: FrequencyValue) {
         self.shape = shape
         self.shapeColor = shapeColor
         self.sizeObj = sizeObj
@@ -27,6 +29,8 @@ class ObjectsModel: SKNode {
         self.isMoving = isMoving
         self.dx = dx
         self.dy = dy
+        self.frequencyValue = frequencyValue
+   
         super.init()
         setup()
     }
@@ -39,4 +43,11 @@ class ObjectsModel: SKNode {
         self.addChild(shape)
     }
     
+}
+
+
+enum FrequencyValue{
+    case frequencyHigh
+    case frequencyMedium
+    case frequencyLow
 }

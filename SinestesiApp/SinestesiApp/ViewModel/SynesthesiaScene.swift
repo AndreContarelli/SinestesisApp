@@ -8,7 +8,7 @@
 import SpriteKit
 
 class SynesthesiaScene: SKScene {
-    
+//    
     var circle = SKShapeNode(circleOfRadius: 70)
     var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
     var particle = SKEmitterNode(fileNamed: "SquareParticle")
@@ -66,10 +66,13 @@ class SynesthesiaScene: SKScene {
     
     func addOptionObjct(object: ObjectsModel){
         
-//        addParticle(particle: particle!, object: object)
-        
-        linearMove(object: object, dx: CGFloat.random(in: 0...size.width), dy: CGFloat.random(in: 0...size.height), durationF: 2.0 ,durationB: 2.0)
-        circlularMove(object: object, duration: 2.0)
+        addParticle(particle: particle!, object: object)
+        if object.frequencyValue == .frequencyHigh {
+            linearMove(object: object, dx: CGFloat.random(in: 0...size.width - 50), dy: CGFloat.random(in: 0...size.height - 100), durationF: Double.random(in: 2.5...3.5) ,durationB: Double.random(in: 2.5...3.5))
+        }
+        if object.frequencyValue == .frequencyMedium {
+            circlularMove(object: object, duration: 2.0)
+        }
 //        parabolicMove(object: object, duration: 2.0)
         
         if object.isPulsing{
@@ -111,7 +114,7 @@ class SynesthesiaScene: SKScene {
     
     func parabolicMove(object: SKNode, duration: Double) {
         let circle = UIBezierPath(roundedRect: CGRectMake((self.frame.width/2), CGRectGetMidY(self.frame), 120, 120), cornerRadius: 200)
-        let circularMove = SKAction.follow(circle.cgPath, asOffset: false, orientToPath: true, duration: 5)
+        let circularMove = SKAction.follow(circle.cgPath, asOffset: false, orientToPath: false, duration: 5)
         object.run(SKAction.repeatForever(circularMove))
     }
 }

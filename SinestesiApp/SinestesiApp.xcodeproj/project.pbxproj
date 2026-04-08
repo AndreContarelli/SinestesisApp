@@ -285,6 +285,7 @@
 				DEVELOPMENT_TEAM = 4F35V4FS9S;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses your microphone to read the enviroment ";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -321,6 +322,7 @@
 				DEVELOPMENT_TEAM = 4F35V4FS9S;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses your microphone to read the enviroment ";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";

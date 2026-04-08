@@ -87,9 +87,9 @@ class FrequencyViewModel: ObservableObject {
             self.trebleLevel = treblePower
         }
         
-        allFrequency[0].append(bassLevel)
-        allFrequency[1].append(midLevel)
-        allFrequency[2].append(trebleLevel)
+        allFrequency[0].append(bassLevel*10)
+        allFrequency[1].append(midLevel*10)
+        allFrequency[2].append(trebleLevel*10)
         
     }
     

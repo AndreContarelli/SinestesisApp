@@ -8,16 +8,24 @@
 import SpriteKit
 
 class SynesthesiaScene: SKScene {
-//    
     var circle = SKShapeNode(circleOfRadius: 70)
     var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
     var particle = SKEmitterNode(fileNamed: "SquareParticle")
+    var audioList: [Float]
+   
+    var sensorsVM: SensorsViewModel
     
-    let PCM: Float = 10
-    let frequencia: Float = 10
-    let luminosidade: CGFloat = 10
-    let temperatura: CGFloat = 10
-    var sensorsVM: SensorsViewModel = SensorsViewModel()
+    init(size: CGSize, audioList: [Float]) {
+        self.audioList = audioList
+        print("audioList na SynestheseScene", audioList)
+        self.sensorsVM = SensorsViewModel(audioList: audioList)
+        super.init(size: size)
+    }
+
+    
+    required init?(coder aDecoder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
     
     
     override func didMove(to view: SKView) {
@@ -45,7 +53,7 @@ class SynesthesiaScene: SKScene {
             addSafeArea(object: listObjs[i])
             addChild(listObjs[i])
         }
-        print(listObjs[0])
+//        print(listObjs[0])
         
     }
     
@@ -66,7 +74,7 @@ class SynesthesiaScene: SKScene {
     
     func addOptionObjct(object: ObjectsModel){
         
-        addParticle(particle: particle!, object: object)
+//        addParticle(particle: particle!, object: object)
         if object.frequencyValue == .frequencyHigh {
             linearMove(object: object, dx: CGFloat.random(in: 0...size.width - 50), dy: CGFloat.random(in: 0...size.height - 100), durationF: Double.random(in: 2.5...3.5) ,durationB: Double.random(in: 2.5...3.5))
         }
@@ -80,11 +88,11 @@ class SynesthesiaScene: SKScene {
         }
     }
     
-    func addParticle(particle: SKEmitterNode, object: ObjectsModel){
-        particle.position = object.position
-        addChild(particle)
-    }
-    
+//    func addParticle(particle: SKEmitterNode, object: ObjectsModel){
+//        particle.position = object.position
+//        addChild(particle)
+//    }
+//    
     //MARK: - Moviment Functions
     
     func linearMove(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double){

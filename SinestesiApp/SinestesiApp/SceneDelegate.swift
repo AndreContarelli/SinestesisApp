@@ -17,6 +17,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let window = UIWindow(windowScene: windowScene)
         
         window.rootViewController = SynesthesiaViewController()
+        window.rootViewController = LightViewModel()
         window.makeKeyAndVisible()
         
         self.window = window

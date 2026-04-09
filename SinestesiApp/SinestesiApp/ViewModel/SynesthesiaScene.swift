@@ -82,7 +82,7 @@ class SynesthesiaScene: SKScene {
     
     func addParticle(particle: SKEmitterNode, object: ObjectsModel){
         particle.position = object.position
-        addChild(particle)
+        //addChild(particle)
     }
     
     //MARK: - Moviment Functions

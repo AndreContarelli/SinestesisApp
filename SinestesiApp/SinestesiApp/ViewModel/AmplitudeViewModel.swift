@@ -38,7 +38,7 @@ class AmplitudeViewModel {
     //    }
     var isMonitoring = false
     // 1. The configuration parameter for the FFT
-    private let bufferSize = 8192
+    private let bufferSize = 1024
     // 2. The FFT configuration
     private var fftSetup: OpaquePointer?
     
@@ -55,6 +55,7 @@ class AmplitudeViewModel {
         fftSetup = vDSP_DFT_zop_CreateSetup(nil, UInt(self.bufferSize), .FORWARD)
         // Listen to microphone input
         let audioStream = AsyncStream<[Float]> { continuation in
+            inputNode.removeTap(onBus: 0)
             inputNode.installTap(onBus: 0, bufferSize: UInt32(bufferSize), format: inputFormat) { @Sendable buffer, _ in
                 // 1. Access the first audio channel
                 let channelData = buffer.floatChannelData?[0]

@@ -9,35 +9,33 @@ import SpriteKit
 
 
 class SensorsViewModel {
+
+//    let speechVM: SpeechAudioViewModel = SpeechAudioViewModel()
+    
     var pcm: Float = 0
     var frequencyHigh: Float = 0.8
     var frequencyMedium: Float = 0.4
     var frequencyLow: Float = 0.2
+    
+    var audioList: [Float]
+    
     var luminosity: CGFloat = 0
     var temperature: CGFloat = 0
     var color: [UIColor] = []
     var multiplicador: Int = 1
-    var particuleName: String = ""
+//    var particuleName: String = ""
     let shape: SKShapeNode = SKShapeNode(circleOfRadius: 70)
     var objectList: [ObjectsModel] = []
-    
-    
-    
+
     let screenWidth = UIScreen.main.bounds.size.width
     let screenHeight = UIScreen.main.bounds.size.height
 
-    
+    init(audioList: [Float]) {
+        self.audioList = audioList
+    }
     //let speechSensor = SpeechSensor()
     // retorna:
     // FrequencyHigh, FrequencyMedium, FrequencyLow, Amplitude
-    
-    //Recebe o valor da frequencia e normaliza e retorna
-    func normalizeFrequency(){
-        frequencyHigh = (frequencyHigh * 10).rounded()
-        frequencyMedium = (frequencyMedium * 10).rounded()
-        frequencyLow = (frequencyLow * 10).rounded()
-        print(frequencyHigh)
-    }
     
     //Lógica que influencia na forma e velocidade
     //Para a proporcao de frequency high, formas vao ser mais pontiagudas.
@@ -63,13 +61,16 @@ class SensorsViewModel {
     
     func createObjects() -> [ObjectsModel]{
         
-        normalizeFrequency()
         color = temperatureCase()
         pcmCase()
         
+        frequencyHigh = audioList[2]
+        print("audioList na SensorVM", audioList)
+        frequencyMedium = audioList[1]
+        frequencyLow = audioList[0]
+        
         var list: [ObjectsModel] = []
         
-        print("frequency:", frequencyHigh)
         
         var j = 0
         
@@ -125,7 +126,7 @@ class SensorsViewModel {
     func luminosityCase() {
         //muda o asset(uma particula)
         if luminosity > 1{
-            particuleName = "SquareParticule"
+//            particuleName = "SquareParticule"
         }
     }
     
@@ -153,6 +154,7 @@ class SensorsViewModel {
     //quanto maior for a amplitude, menor a quantidade e maior
     
     func pcmCase() {
+        pcm = audioList[3]
         if pcm > 1{
             multiplicador = 3
         }

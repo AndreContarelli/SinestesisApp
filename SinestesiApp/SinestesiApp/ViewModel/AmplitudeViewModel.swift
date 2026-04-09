@@ -38,7 +38,7 @@ class AmplitudeViewModel {
     //    }
     var isMonitoring = false
     // 1. The configuration parameter for the FFT
-    private let bufferSize = 8192
+    private let bufferSize = 1024
     // 2. The FFT configuration
     private var fftSetup: OpaquePointer?
     

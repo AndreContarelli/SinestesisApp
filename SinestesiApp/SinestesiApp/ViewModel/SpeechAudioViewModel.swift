@@ -54,25 +54,23 @@ class SpeechAudioViewModel {
             audioAnalyser.stopAnalyzing()
             
             print("amplitude: \(amplitude)")
-            print("frequencia alta: \(audioAnalyser.allFrequency[2])")
-            print("frequencia media: \(audioAnalyser.allFrequency[1])")
-            print("frequencia baixa: \(audioAnalyser.allFrequency[0])")
+
             
             //amplitude = [3]
             audioList[3] = media(variaveis: amplitude)
             
             //frequencyHigh = [2]
-            audioList[2] = media(variaveis: audioAnalyser.allFrequency[2])
+            audioList[2] = audioAnalyser.bassLevel/10
             //frequencyMedium = [1]
-            audioList[1] = media(variaveis: audioAnalyser.allFrequency[1])
+            audioList[1] = audioAnalyser.midLevel/10
             //frequencyLow = [0]
-            audioList[0] = media(variaveis: audioAnalyser.allFrequency[0])
+            audioList[0] = audioAnalyser.trebleLevel/10
             
             timer?.invalidate()
             print("amplitude: \(audioList[3])")
-            print("frequencia alta: \(audioList[2])")
+            print("frequencia baixa: \(audioList[2])")
             print("frequencia media: \(audioList[1])")
-            print("frequencia baixa: \(audioList[0])")
+            print("frequencia alta: \(audioList[0])")
         }
         print("audioList SpeechAudioViewModel", audioList)
         return audioList

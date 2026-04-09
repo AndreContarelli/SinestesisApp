@@ -71,7 +71,6 @@ class SensorsViewModel {
         
         var list: [ObjectsModel] = []
         
-        print("frequency:", frequencyHigh)
         
         var j = 0
         

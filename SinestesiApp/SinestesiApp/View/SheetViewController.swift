@@ -49,6 +49,7 @@ class SheetViewController: UIViewController {
         let buttonAcao = UIAction { _ in
             self.speechAVM.buttonAction()
             self.buttonClick = true
+            self.iniciarTimer()
         }
         audioButton.configuration = .filled()
         audioButton.configuration?.baseBackgroundColor = .red

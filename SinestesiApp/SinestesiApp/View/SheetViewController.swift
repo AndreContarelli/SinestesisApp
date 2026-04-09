@@ -17,7 +17,9 @@ class SheetViewController: UIViewController {
     var buttonClick: Bool = false
     var audioList: [Float] = [0,0,0,0] {
         didSet{
+            if speechAVM.audioList != [0,0,0,0] {
                 navigateToSecondScreen()
+            }
         }
     }
     
@@ -27,6 +29,11 @@ class SheetViewController: UIViewController {
         iniciarTimer()
         
     }
+    
+    override func viewDidDisappear(_ animated: Bool) {
+        speechAVM.audioList = [0,0,0,0]
+    }
+
 
     func iniciarTimer() {
         if buttonClick{
@@ -39,9 +46,11 @@ class SheetViewController: UIViewController {
                 } else {
                     audioList = speechAVM.audioList
                     timer.invalidate()
+                    segundos = 12
                 }
             }
         }
+        buttonClick = false
         
     }
     func setupButton() {

@@ -43,7 +43,7 @@ class SpeechAudioViewModel {
     @objc func fireTimer() -> [Float] {
         print("Timer fired!")
         runCount += 1
-
+        print(runCount)
         if runCount == 10{
 
            
@@ -71,8 +71,9 @@ class SpeechAudioViewModel {
             print("frequencia baixa: \(audioList[2])")
             print("frequencia media: \(audioList[1])")
             print("frequencia alta: \(audioList[0])")
+            runCount = 0
         }
-        print("audioList SpeechAudioViewModel", audioList)
+        
         return audioList
     }
     

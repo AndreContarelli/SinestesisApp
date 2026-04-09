@@ -28,7 +28,6 @@ class SynesthesiaViewController: UIViewController{
         let skView = SKView(frame: self.view.bounds)
         self.view.addSubview(skView)
         let scene = SynesthesiaScene(size: skView.bounds.size, audioList: speechVM.audioList)
-        print("audioList na SynesthesiaViewController", speechVM.audioList)
         scene.scaleMode = .resizeFill
         skView.presentScene(scene)
     

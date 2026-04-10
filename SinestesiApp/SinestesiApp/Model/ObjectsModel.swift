@@ -14,19 +14,17 @@ class ObjectsModel: SKNode {
     let sizeObj: CGSize
     let initialPosition: CGPoint
     let isPulsing: Bool
-    let isMoving: Bool
     let dx: CGFloat?
     let dy: CGFloat?
     let frequencyValue: FrequencyValue
     
     
-    init(shape: SKShapeNode, shapeColor: UIColor, sizeObj: CGSize, initialPosition: CGPoint, isPulsing: Bool, isMoving: Bool, dx: CGFloat?, dy: CGFloat?, frequencyValue: FrequencyValue) {
+    init(shape: SKShapeNode, shapeColor: UIColor, sizeObj: CGSize, initialPosition: CGPoint, isPulsing: Bool, dx: CGFloat?, dy: CGFloat?, frequencyValue: FrequencyValue) {
         self.shape = shape
         self.shapeColor = shapeColor
         self.sizeObj = sizeObj
         self.initialPosition = initialPosition
         self.isPulsing = isPulsing
-        self.isMoving = isMoving
         self.dx = dx
         self.dy = dy
         self.frequencyValue = frequencyValue
@@ -44,6 +42,7 @@ class ObjectsModel: SKNode {
     }
     
 }
+
 
 
 enum FrequencyValue{

@@ -85,7 +85,7 @@ class SensorsViewModel {
         
             let triangulo = criarTriangulo(tamanho: CGSize(width: 20 * multiplicador, height: 40 * multiplicador), cor: .brown)
             
-            let object = ObjectsModel(shape: triangulo, shapeColor: color[j], sizeObj: CGSize(width: 40 * multiplicador, height: 40 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: false, isMoving: false, dx: CGFloat.random(in: 0...screenWidth - 50), dy: CGFloat.random(in: 0...screenHeight - 100), frequencyValue: .frequencyHigh)
+            let object = ObjectsModel(shape: triangulo, shapeColor: color[j], sizeObj: CGSize(width: 40 * multiplicador, height: 40 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: false, dx: CGFloat.random(in: 0...screenWidth - 50), dy: CGFloat.random(in: 0...screenHeight - 100), frequencyValue: .frequencyHigh)
             list.append(object)
             
             j += 1
@@ -100,7 +100,7 @@ class SensorsViewModel {
             let randomWidht = Int.random(in: 0...Int(screenWidth))
             let randomHeight = Int.random(in: 0...Int(screenHeight))
             let square = SKShapeNode(rectOf: CGSize(width: 20 * multiplicador, height: 20 * multiplicador))
-            let object = ObjectsModel(shape: square, shapeColor: color[j], sizeObj: CGSize(width: 20 * multiplicador, height: 20 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: false, isMoving: false, dx: nil, dy: nil, frequencyValue: .frequencyMedium)
+            let object = ObjectsModel(shape: square, shapeColor: color[j], sizeObj: CGSize(width: 20 * multiplicador, height: 20 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: false, dx: nil, dy: nil, frequencyValue: .frequencyMedium)
             list.append(object)
             
             j += 1
@@ -114,7 +114,7 @@ class SensorsViewModel {
             let randomWidht = Int.random(in: 0...Int(screenWidth))
             let randomHeight = Int.random(in: 0...Int(screenHeight))
             let circle = SKShapeNode(circleOfRadius: CGFloat(10 * multiplicador))
-            let object = ObjectsModel(shape: circle, shapeColor: color[j], sizeObj: CGSize(width: 20 * multiplicador, height: 20 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: true, isMoving: false, dx: nil, dy: nil, frequencyValue: .frequencyLow)
+            let object = ObjectsModel(shape: circle, shapeColor: color[j], sizeObj: CGSize(width: 20 * multiplicador, height: 20 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: true, dx: nil, dy: nil, frequencyValue: .frequencyLow)
             list.append(object)
             
             j += 1

@@ -18,7 +18,7 @@ class SynesthesiaScene: SKScene {
     init(size: CGSize, audioList: [Float]) {
         self.audioList = audioList
         print("audioList na SynestheseScene", audioList)
-        self.sensorsVM = SensorsViewModel(audioList: audioList)
+        self.sensorsVM = SensorsViewModel(audioList: audioList, frequencyHigh: audioList[2], frequencyMedium: audioList[1], frequencyLow: audioList[0])
         super.init(size: size)
     }
 
@@ -29,6 +29,7 @@ class SynesthesiaScene: SKScene {
     
     
     override func didMove(to view: SKView) {
+        print("Nova cena criada")
         createShape()
         
     }
@@ -43,15 +44,18 @@ class SynesthesiaScene: SKScene {
     }
     
     func createShape() {
+        removeAllChildren()
         let listObjs = sensorsVM.createObjects()
         for i in 0..<listObjs.count {
             
             listObjs[i].position = listObjs[i].initialPosition
             listObjs[i].shape.fillColor = listObjs[i].shapeColor
-            listObjs[i].setScale(CGFloat(sensorsVM.multiplicador))
+            listObjs[i].setScale(listObjs[i].scale)
+            listObjs[i].alpha = listObjs[i].opacity
             addOptionObjct(object: listObjs[i])
             addSafeArea(object: listObjs[i])
             addChild(listObjs[i])
+            
         }
 //        print(listObjs[0])
         
@@ -60,10 +64,13 @@ class SynesthesiaScene: SKScene {
     func addSafeArea(object: ObjectsModel) {
         let safeFrame = self.frame
         
-        let minX = safeFrame.minX + object.sizeObj.width
-        let maxX = safeFrame.maxX - object.sizeObj.width
-        let minY = safeFrame.minY + object.sizeObj.height
-        let maxY = safeFrame.maxY - object.sizeObj.height
+        let scaledWidth = (object.sizeObj.width * object.scale) / 2
+        let scaledHeight = (object.sizeObj.height * object.scale) / 2
+
+        let minX = safeFrame.minX + scaledWidth
+        let maxX = safeFrame.maxX - scaledWidth
+        let minY = safeFrame.minY + scaledHeight
+        let maxY = safeFrame.maxY - scaledHeight
         
         // range da tela
         let rangeX = SKRange(lowerLimit: minX, upperLimit: maxX)
@@ -76,7 +83,7 @@ class SynesthesiaScene: SKScene {
         
 //        addParticle(particle: particle!, object: object)
         if object.frequencyValue == .frequencyHigh {
-            linearMove(object: object, dx: CGFloat.random(in: 0...size.width - 50), dy: CGFloat.random(in: 0...size.height - 100), durationF: Double.random(in: 2.5...3.5) ,durationB: Double.random(in: 2.5...3.5))
+            linearMove(object: object, dx: object.dx ?? 0, dy: object.dy ?? 0, durationF: Double.random(in: 2.5...3.5) ,durationB: Double.random(in: 2.5...3.5))
         }
         if object.frequencyValue == .frequencyMedium {
             circlularMove(object: object, duration: 2.0)

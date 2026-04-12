@@ -17,9 +17,11 @@ class ObjectsModel: SKNode {
     let dx: CGFloat?
     let dy: CGFloat?
     let frequencyValue: FrequencyValue
+    let scale: CGFloat
+    let opacity: CGFloat
     
     
-    init(shape: SKShapeNode, shapeColor: UIColor, sizeObj: CGSize, initialPosition: CGPoint, isPulsing: Bool, dx: CGFloat?, dy: CGFloat?, frequencyValue: FrequencyValue) {
+    init(shape: SKShapeNode, shapeColor: UIColor, sizeObj: CGSize, initialPosition: CGPoint, isPulsing: Bool, dx: CGFloat?, dy: CGFloat?, frequencyValue: FrequencyValue, scale: CGFloat, opacity: CGFloat) {
         self.shape = shape
         self.shapeColor = shapeColor
         self.sizeObj = sizeObj
@@ -28,6 +30,8 @@ class ObjectsModel: SKNode {
         self.dx = dx
         self.dy = dy
         self.frequencyValue = frequencyValue
+        self.scale = scale
+        self.opacity = opacity
    
         super.init()
         setup()

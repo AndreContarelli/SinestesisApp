@@ -43,8 +43,6 @@ class TableViewController: UIViewController, UITableViewDelegate, UITableViewDat
         tableView.dataSource = self
         view.backgroundColor = .lightGray
         
-        
-        
     }
     
     

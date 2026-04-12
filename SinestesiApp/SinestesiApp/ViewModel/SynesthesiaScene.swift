@@ -29,6 +29,13 @@ class SynesthesiaScene: SKScene {
     
     override func didMove(to view: SKView) {
         print("Nova cena criada")
+        backgroundColor = UIColor(
+            red: 0.1 + CGFloat(audioList[3]) * 0.2,
+            green: 0.1 + CGFloat(audioList[3]) * 0.2,
+            blue: 0.2 + CGFloat(audioList[3]) * 0.2,
+            alpha: 1
+        )
+       
         createShape()
         
     }
@@ -87,15 +94,17 @@ class SynesthesiaScene: SKScene {
         if object.frequencyValue == .frequencyHigh {
             linearMove(object: object, dx: object.dx ?? 0, dy: object.dy ?? 0, durationF: Double.random(in: 2.5...3.5) ,durationB: Double.random(in: 2.5...3.5))
             object.zPosition = 2
-            
+            object.shape.glowWidth = 5
             addParticle(object)
         }
         if object.frequencyValue == .frequencyMedium {
             circlularMove(object: object, duration: 2.0)
+            object.shape.glowWidth = 5
             object.zPosition = 1
         }
         
         if object.frequencyValue == .frequencyLow {
+            object.shape.glowWidth = 5
             object.zPosition = 0
         }
 //        parabolicMove(object: object, duration: 2.0)

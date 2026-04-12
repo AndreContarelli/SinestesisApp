@@ -80,7 +80,7 @@ class SensorsViewModel {
         
         let scale = CGFloat(1.5)
 
-        let alpha = CGFloat(pcm * 0.5)
+        let alpha = CGFloat(pcm * 0.8)
         
         
         var usedPositions: [CGPoint] = []

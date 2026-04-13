@@ -89,8 +89,6 @@ class FrequencyViewModel: ObservableObject {
         var real = input
         var imag = [Float](repeating: 0, count: frameCount)
         
-        var splitComplex = DSPSplitComplex(realp: &real, imagp: &imag)
-        
         //      FFT
         real.withUnsafeMutableBufferPointer { realPtr in
             imag.withUnsafeMutableBufferPointer { imagPtr in

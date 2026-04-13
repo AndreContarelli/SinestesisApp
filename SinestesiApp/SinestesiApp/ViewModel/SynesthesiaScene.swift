@@ -10,7 +10,6 @@ import SpriteKit
 class SynesthesiaScene: SKScene {
     var circle = SKShapeNode(circleOfRadius: 70)
     var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
-    var particle = SKEmitterNode(fileNamed: "SquareParticle")
     var audioList: [Float]
    
     var sensorsVM: SensorsViewModel
@@ -18,7 +17,7 @@ class SynesthesiaScene: SKScene {
     init(size: CGSize, audioList: [Float]) {
         self.audioList = audioList
         print("audioList na SynestheseScene", audioList)
-        self.sensorsVM = SensorsViewModel(audioList: audioList)
+        self.sensorsVM = SensorsViewModel(audioList: audioList, frequencyHigh: audioList[2], frequencyMedium: audioList[1], frequencyLow: audioList[0])
         super.init(size: size)
     }
 
@@ -29,6 +28,14 @@ class SynesthesiaScene: SKScene {
     
     
     override func didMove(to view: SKView) {
+        print("Nova cena criada")
+        backgroundColor = UIColor(
+            red: 0.1 + CGFloat(audioList[3]) * 0.2,
+            green: 0.1 + CGFloat(audioList[3]) * 0.2,
+            blue: 0.2 + CGFloat(audioList[3]) * 0.2,
+            alpha: 1
+        )
+       
         createShape()
         
     }
@@ -43,15 +50,18 @@ class SynesthesiaScene: SKScene {
     }
     
     func createShape() {
+        removeAllChildren()
         let listObjs = sensorsVM.createObjects()
         for i in 0..<listObjs.count {
             
             listObjs[i].position = listObjs[i].initialPosition
             listObjs[i].shape.fillColor = listObjs[i].shapeColor
-            listObjs[i].setScale(CGFloat(sensorsVM.multiplicador))
+            listObjs[i].setScale(listObjs[i].scale)
+            listObjs[i].alpha = listObjs[i].opacity
             addOptionObjct(object: listObjs[i])
             addSafeArea(object: listObjs[i])
             addChild(listObjs[i])
+            
         }
 //        print(listObjs[0])
         
@@ -60,10 +70,16 @@ class SynesthesiaScene: SKScene {
     func addSafeArea(object: ObjectsModel) {
         let safeFrame = self.frame
         
-        let minX = safeFrame.minX + object.sizeObj.width
-        let maxX = safeFrame.maxX - object.sizeObj.width
-        let minY = safeFrame.minY + object.sizeObj.height
-        let maxY = safeFrame.maxY - object.sizeObj.height
+        // considerar o maior scale possível
+        let maxScale: CGFloat = object.isPulsing ? 5.0 : object.scale
+        
+        let scaledWidth = (object.sizeObj.width * maxScale) / 2
+        let scaledHeight = (object.sizeObj.height * maxScale) / 2
+
+        let minX = safeFrame.minX + scaledWidth
+        let maxX = safeFrame.maxX - scaledWidth
+        let minY = safeFrame.minY + scaledHeight
+        let maxY = safeFrame.maxY - scaledHeight
         
         // range da tela
         let rangeX = SKRange(lowerLimit: minX, upperLimit: maxX)
@@ -76,10 +92,20 @@ class SynesthesiaScene: SKScene {
         
 //        addParticle(particle: particle!, object: object)
         if object.frequencyValue == .frequencyHigh {
-            linearMove(object: object, dx: CGFloat.random(in: 0...size.width - 50), dy: CGFloat.random(in: 0...size.height - 100), durationF: Double.random(in: 2.5...3.5) ,durationB: Double.random(in: 2.5...3.5))
+            linearMove(object: object, dx: object.dx ?? 0, dy: object.dy ?? 0, durationF: Double.random(in: 2.5...3.5) ,durationB: Double.random(in: 2.5...3.5))
+            object.zPosition = 2
+            object.shape.glowWidth = 5
+            addParticle(object)
         }
         if object.frequencyValue == .frequencyMedium {
             circlularMove(object: object, duration: 2.0)
+            object.shape.glowWidth = 5
+            object.zPosition = 1
+        }
+        
+        if object.frequencyValue == .frequencyLow {
+            object.shape.glowWidth = 5
+            object.zPosition = 0
         }
 //        parabolicMove(object: object, duration: 2.0)
         
@@ -88,11 +114,13 @@ class SynesthesiaScene: SKScene {
         }
     }
     
-//    func addParticle(particle: SKEmitterNode, object: ObjectsModel){
-//        particle.position = object.position
-//        addChild(particle)
-//    }
-//    
+    func addParticle(_ object: ObjectsModel){
+        if let particle = SKEmitterNode(fileNamed: "SquareParticle") {
+            particle.position = .zero
+            object.addChild(particle)
+        }
+    }
+//
     //MARK: - Moviment Functions
     
     func linearMove(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double){
@@ -126,7 +154,3 @@ class SynesthesiaScene: SKScene {
         object.run(SKAction.repeatForever(circularMove))
     }
 }
-
-
-
-

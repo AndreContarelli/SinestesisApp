@@ -60,17 +60,17 @@ class SpeechAudioViewModel {
             audioList[3] = media(variaveis: amplitude)
             
             //frequencyHigh = [2]
-            audioList[2] = audioAnalyser.bassLevel/10
+            audioList[2] = normalizeFreq(value: audioAnalyser.bassLevel)
             //frequencyMedium = [1]
-            audioList[1] = audioAnalyser.midLevel/10
+            audioList[1] = normalizeFreq(value: audioAnalyser.midLevel)
             //frequencyLow = [0]
-            audioList[0] = audioAnalyser.trebleLevel/10
+            audioList[0] = normalizeFreq(value: audioAnalyser.trebleLevel)
             
             timer?.invalidate()
             print("amplitude: \(audioList[3])")
-            print("frequencia baixa: \(audioList[2])")
+            print("frequencia alta: \(audioList[2])")
             print("frequencia media: \(audioList[1])")
-            print("frequencia alta: \(audioList[0])")
+            print("frequencia baixa: \(audioList[0])")
             runCount = 0
         }
         
@@ -83,13 +83,14 @@ class SpeechAudioViewModel {
         })
         
         let media = somaVariavel/Float(variaveis.count)
-        let mediaNormalize = (media * 10)
-        
+        let mediaNormalize = min(media, 1.0)
       
         return mediaNormalize
     }
     
-   
-   
+    func normalizeFreq(value: Float) -> Float {
+        return min(value / 50.0, 1.0)
+    }
+
     
 }

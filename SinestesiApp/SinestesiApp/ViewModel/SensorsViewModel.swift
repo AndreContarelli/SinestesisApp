@@ -13,9 +13,9 @@ class SensorsViewModel {
 //    let speechVM: SpeechAudioViewModel = SpeechAudioViewModel()
     
     var pcm: Float = 0
-    var frequencyHigh: Float = 0.8
-    var frequencyMedium: Float = 0.4
-    var frequencyLow: Float = 0.2
+    var frequencyHigh: Float
+    var frequencyMedium: Float
+    var frequencyLow: Float 
     
     var audioList: [Float]
     
@@ -23,24 +23,16 @@ class SensorsViewModel {
     var temperature: CGFloat = 0
     var color: [UIColor] = []
     var multiplicador: Int = 1
-//    var particuleName: String = ""
-    let shape: SKShapeNode = SKShapeNode(circleOfRadius: 70)
-    var objectList: [ObjectsModel] = []
-
+    
     let screenWidth = UIScreen.main.bounds.size.width
     let screenHeight = UIScreen.main.bounds.size.height
 
-    init(audioList: [Float]) {
+    init(audioList: [Float], frequencyHigh: Float, frequencyMedium: Float, frequencyLow: Float) {
         self.audioList = audioList
+        self.frequencyHigh = frequencyHigh
+        self.frequencyMedium = frequencyMedium
+        self.frequencyLow = frequencyLow
     }
-    //let speechSensor = SpeechSensor()
-    // retorna:
-    // FrequencyHigh, FrequencyMedium, FrequencyLow, Amplitude
-    
-    //Lógica que influencia na forma e velocidade
-    //Para a proporcao de frequency high, formas vao ser mais pontiagudas.
-    //Para a proporcao de frequency medium, formas vão ser mais quadradas
-    //Para a proporcao da frequency low, formas vao ser mais circulares
     
     func criarTriangulo(tamanho: CGSize, cor: UIColor) -> SKShapeNode {
         let path = CGMutablePath()
@@ -64,57 +56,126 @@ class SensorsViewModel {
         color = temperatureCase()
         pcmCase()
         
-        frequencyHigh = audioList[2]
-        print("audioList na SensorVM", audioList)
-        frequencyMedium = audioList[1]
-        frequencyLow = audioList[0]
+      
+        var totalObjects = 0
+        if pcm > 0.8 {
+            totalObjects = 10
+        } else if pcm > 0.5 {
+            totalObjects = 14
+        } else {
+            totalObjects = 20
+        }
         
+        let sumFreq = frequencyHigh + frequencyMedium + frequencyLow
+
+        let countHigh = Int((frequencyHigh / sumFreq) * Float(totalObjects))
+        let countMid = Int((frequencyMedium / sumFreq) * Float(totalObjects))
+        let countLow = totalObjects - countHigh - countMid
+        
+        let speed = CGFloat(pcm * 150)
+
         var list: [ObjectsModel] = []
-        
         
         var j = 0
         
+        let scale = CGFloat(1.5)
+
+        let alpha = CGFloat(pcm * 0.8)
+        
+        
+        var usedPositions: [CGPoint] = []
+        
+        let minDistance = max(40, CGFloat(80 * pcm))
         //FrequencyHigh
-        for _ in 0..<Int(frequencyHigh){
+        for _ in 0..<Int(countHigh){
             if(j == Int(color.count)){
                 j = 0
             }
-  
-            let randomWidht = Int.random(in: 0...Int(screenWidth))
-            let randomHeight = Int.random(in: 0...Int(screenHeight))
-        
-            let triangulo = criarTriangulo(tamanho: CGSize(width: 20 * multiplicador, height: 40 * multiplicador), cor: .brown)
             
-            let object = ObjectsModel(shape: triangulo, shapeColor: color[j], sizeObj: CGSize(width: 40 * multiplicador, height: 40 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: false, dx: CGFloat.random(in: 0...screenWidth - 50), dy: CGFloat.random(in: 0...screenHeight - 100), frequencyValue: .frequencyHigh)
+            let position = generatePosition(
+                usedPositions: &usedPositions,
+                minDistance: minDistance
+            )
+            
+            //velocidade por objeto
+            let dx = CGFloat.random(in: -speed...speed)
+            let dy = CGFloat.random(in: -speed...speed)
+            
+            let triangulo = criarTriangulo(tamanho: CGSize(width: 20 * multiplicador, height: 40 * multiplicador), cor: .brown)
+
+            let object = ObjectsModel(
+                shape: triangulo,
+                shapeColor: color[j],
+                sizeObj: CGSize(width: 40 * multiplicador, height: 40 * multiplicador),
+                initialPosition: position,
+                isPulsing: false,
+                dx: dx,
+                dy: dy,
+                frequencyValue: .frequencyHigh,
+                scale: scale,
+                opacity: alpha)
+            
             list.append(object)
             
             j += 1
         }
         
         //Frequency Medium
-        for _ in 0..<Int(frequencyMedium){
+        for _ in 0..<Int(countMid){
             if(j == Int(color.count)){
                 j = 0
             }
+            
+            let position = generatePosition(
+                usedPositions: &usedPositions,
+                minDistance: minDistance
+            )
           
-            let randomWidht = Int.random(in: 0...Int(screenWidth))
-            let randomHeight = Int.random(in: 0...Int(screenHeight))
+       
             let square = SKShapeNode(rectOf: CGSize(width: 20 * multiplicador, height: 20 * multiplicador))
-            let object = ObjectsModel(shape: square, shapeColor: color[j], sizeObj: CGSize(width: 20 * multiplicador, height: 20 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: false, dx: nil, dy: nil, frequencyValue: .frequencyMedium)
+            
+            let object = ObjectsModel(
+                shape: square,
+                shapeColor: color[j],
+                sizeObj: CGSize(width: 20 * multiplicador, height: 20 * multiplicador),
+                initialPosition: position,
+                isPulsing: false,
+                dx: nil,
+                dy: nil,
+                frequencyValue: .frequencyMedium,
+                scale: scale,
+                opacity: alpha)
+            
             list.append(object)
             
             j += 1
         }
         
         //Frequency Low
-        for _ in 0..<Int(frequencyLow){
+        for _ in 0..<Int(countLow){
             if(j == Int(color.count)){
                 j = 0
             }
-            let randomWidht = Int.random(in: 0...Int(screenWidth))
-            let randomHeight = Int.random(in: 0...Int(screenHeight))
+            
+            let position = generatePosition(
+                usedPositions: &usedPositions,
+                minDistance: minDistance
+            )
+            
+     
             let circle = SKShapeNode(circleOfRadius: CGFloat(10 * multiplicador))
-            let object = ObjectsModel(shape: circle, shapeColor: color[j], sizeObj: CGSize(width: 20 * multiplicador, height: 20 * multiplicador), initialPosition: CGPoint(x: randomWidht, y: randomHeight), isPulsing: true, dx: nil, dy: nil, frequencyValue: .frequencyLow)
+            let object = ObjectsModel(
+                shape: circle,
+                shapeColor: color[j],
+                sizeObj: CGSize(width: 20 * multiplicador, height: 20 * multiplicador),
+                initialPosition: position,
+                isPulsing: true,
+                dx: nil,
+                dy: nil,
+                frequencyValue: .frequencyLow,
+                scale: scale,
+                opacity: alpha)
+            
             list.append(object)
             
             j += 1
@@ -165,6 +226,43 @@ class SensorsViewModel {
             multiplicador = 1
         }
     }
+    
+    func isTooClose(newPoint: CGPoint, existing: [CGPoint], minDistance: CGFloat) -> Bool{
+        for point in existing {
+            let dx = newPoint.x - point.x
+            let dy = newPoint.y - point.y
+            let distance = sqrt(dx*dx + dy*dy)
+            
+            if distance < minDistance{
+                return true
+            }
+        }
+        return false
+    }
+    
+    func generatePosition(usedPositions: inout [CGPoint], minDistance: CGFloat) -> CGPoint {
+        
+        var attempts = 0
+        
+        var position = CGPoint(
+            x: CGFloat.random(in: 0...screenWidth),
+            y: CGFloat.random(in: 0...screenHeight)
+        )
+        
+        while isTooClose(newPoint: position, existing: usedPositions, minDistance: minDistance) && attempts < 30 {
+            
+            position = CGPoint(
+                x: CGFloat.random(in: 0...screenWidth),
+                y: CGFloat.random(in: 0...screenHeight)
+            )
+            
+            attempts += 1
+        }
+        
+        usedPositions.append(position)
+        return position
+    }
+    
 }
 
 

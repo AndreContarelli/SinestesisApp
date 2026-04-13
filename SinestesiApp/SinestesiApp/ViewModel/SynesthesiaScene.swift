@@ -17,7 +17,7 @@ class SynesthesiaScene: SKScene {
     init(size: CGSize, audioList: [Float]) {
         self.audioList = audioList
         print("audioList na SynestheseScene", audioList)
-        self.sensorsVM = SensorsViewModel(audioList: audioList, frequencyHigh: audioList[2], frequencyMedium: audioList[1], frequencyLow: audioList[0])
+        self.sensorsVM = SensorsViewModel(audioList: audioList)
         super.init(size: size)
     }
 

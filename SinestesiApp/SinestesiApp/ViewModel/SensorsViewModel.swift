@@ -9,17 +9,10 @@ import SpriteKit
 
 
 class SensorsViewModel {
-
-//    let speechVM: SpeechAudioViewModel = SpeechAudioViewModel()
     
     var pcm: Float = 0
-    var frequencyHigh: Float
-    var frequencyMedium: Float
-    var frequencyLow: Float 
     
     var audioList: [Float]
-    
-    var luminosity: CGFloat = 0
     var temperature: CGFloat = 0
     var color: [UIColor] = []
     var multiplicador: Int = 1
@@ -27,11 +20,9 @@ class SensorsViewModel {
     let screenWidth = UIScreen.main.bounds.size.width
     let screenHeight = UIScreen.main.bounds.size.height
 
-    init(audioList: [Float], frequencyHigh: Float, frequencyMedium: Float, frequencyLow: Float) {
+    init(audioList: [Float]) {
         self.audioList = audioList
-        self.frequencyHigh = frequencyHigh
-        self.frequencyMedium = frequencyMedium
-        self.frequencyLow = frequencyLow
+
     }
     
     func criarTriangulo(tamanho: CGSize, cor: UIColor) -> SKShapeNode {
@@ -56,6 +47,10 @@ class SensorsViewModel {
         color = temperatureCase()
         pcmCase()
         
+        let frequencyHigh = audioList[2]
+        let frequencyMedium = audioList[1]
+        let frequencyLow = audioList[0]
+    
       
         var totalObjects = 0
         if pcm > 0.8 {
@@ -183,10 +178,12 @@ class SensorsViewModel {
         return list
     }
     
+
+    
     //quanto maios a luminosidade, maior o brilho da particula
     func luminosityCase() {
         //muda o asset(uma particula)
-        if luminosity > 1{
+        if audioList[4] > 1{
 //            particuleName = "SquareParticule"
         }
     }

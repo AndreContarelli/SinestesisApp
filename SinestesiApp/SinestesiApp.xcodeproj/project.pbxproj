@@ -285,6 +285,7 @@
 				DEVELOPMENT_TEAM = LCN93X22N5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Needs access to Camera";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses your microphone to read the enviroment ";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -322,6 +323,7 @@
 				DEVELOPMENT_TEAM = LCN93X22N5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Needs access to Camera";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses your microphone to read the enviroment ";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

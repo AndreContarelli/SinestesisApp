@@ -14,8 +14,10 @@ class SpeechAudioViewModel {
     
     let audioAnalyser = FrequencyViewModel()
     private var monitor = AmplitudeViewModel.shared
+    let lightVM = LightViewModel()
+    
     var amplitude: [Float] = []
-    var audioList: [Float] = [0,0,0,0]
+    var audioList: [Float] = [0,0,0,0,0]
   
     var timer: Timer?
     var runCount = 0
@@ -23,16 +25,16 @@ class SpeechAudioViewModel {
    
     
     @objc func buttonAction() {
-       // print("botao pressionado")
-        print("chamou")
-
-        
+   
         if monitor.isMonitoring {
             monitor.stopMonitoring()
             audioAnalyser.stopAnalyzing()
             timer?.invalidate()
         } else {
             audioAnalyser.startAnalyzing()
+            lightVM.startCamera()
+            audioList[4] = mediaLight(value: lightVM.luminosityArray)
+            print("Luminosidade:", lightVM.luminosityArray)
             timer = Timer.scheduledTimer(timeInterval: 1.0, target: self, selector: #selector(fireTimer), userInfo: nil, repeats: true)
             Task { await monitor.startMonitoring() }
         }
@@ -41,20 +43,16 @@ class SpeechAudioViewModel {
    
 
     @objc func fireTimer() -> [Float] {
-        print("Timer fired!")
         runCount += 1
         print(runCount)
         if runCount == 10{
-
-           
             
             print("Stop!")
             amplitude = monitor.allfftMagnitudes
             monitor.stopMonitoring()
             audioAnalyser.stopAnalyzing()
             
-            print("amplitude: \(amplitude)")
-
+            audioList[4] = mediaLight(value: lightVM.luminosityArray)
             
             //amplitude = [3]
             audioList[3] = media(variaveis: amplitude)
@@ -71,6 +69,7 @@ class SpeechAudioViewModel {
             print("frequencia alta: \(audioList[2])")
             print("frequencia media: \(audioList[1])")
             print("frequencia baixa: \(audioList[0])")
+            
             runCount = 0
         }
         
@@ -91,6 +90,13 @@ class SpeechAudioViewModel {
     func normalizeFreq(value: Float) -> Float {
         return min(value / 50.0, 1.0)
     }
-
+    
+    func mediaLight(value: [Float]) -> Float{
+        let somaVariavel = value.reduce(0, { x, y in
+            x + y
+        })
+        
+        return somaVariavel / Float(value.count)
+    }
     
 }

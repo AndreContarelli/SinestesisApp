@@ -33,8 +33,6 @@ class SpeechAudioViewModel {
         } else {
             audioAnalyser.startAnalyzing()
             lightVM.startCamera()
-            audioList[4] = mediaLight(value: lightVM.luminosityArray)
-            print("Luminosidade:", lightVM.luminosityArray)
             timer = Timer.scheduledTimer(timeInterval: 1.0, target: self, selector: #selector(fireTimer), userInfo: nil, repeats: true)
             Task { await monitor.startMonitoring() }
         }

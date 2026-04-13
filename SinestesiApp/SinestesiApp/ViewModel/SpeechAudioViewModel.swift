@@ -16,6 +16,7 @@ class SpeechAudioViewModel {
     private var monitor = AmplitudeViewModel.shared
     let lightVM = LightViewModel()
     
+    
     var amplitude: [Float] = []
     var audioList: [Float] = [0,0,0,0,0]
   
@@ -38,7 +39,6 @@ class SpeechAudioViewModel {
         }
         
     }
-   
 
     @objc func fireTimer() -> [Float] {
         runCount += 1

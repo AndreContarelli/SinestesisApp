@@ -13,6 +13,7 @@ class SynesthesiaScene: SKScene {
     var audioList: [Float]
    
     var sensorsVM: SensorsViewModel
+    var closeButton: SKShapeNode!
     
     init(size: CGSize, audioList: [Float]) {
         self.audioList = audioList
@@ -40,6 +41,21 @@ class SynesthesiaScene: SKScene {
         
     }
     
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let touch = touches.first else { return }
+        
+        let location = touch.location(in: self)
+        
+        let distance = hypot(
+            location.x - closeButton.position.x,
+            location.y - closeButton.position.y
+        )
+        
+        if distance <= 35 {
+            openSaveSheet()
+        }
+    }
+    
     func pulseObject(pulseUbject: SKNode, duration: Double ){
         
         let pulseUp = SKAction.scale(to: 5.0, duration: duration)
@@ -51,6 +67,7 @@ class SynesthesiaScene: SKScene {
     
     func createShape() {
         removeAllChildren()
+        setupCloseButton()
         let listObjs = sensorsVM.createObjects()
         for i in 0..<listObjs.count {
             
@@ -152,5 +169,61 @@ class SynesthesiaScene: SKScene {
         let circle = UIBezierPath(roundedRect: CGRectMake((self.frame.width/2), CGRectGetMidY(self.frame), 120, 120), cornerRadius: 200)
         let circularMove = SKAction.follow(circle.cgPath, asOffset: false, orientToPath: false, duration: 5)
         object.run(SKAction.repeatForever(circularMove))
+    }
+    
+    func setupCloseButton() {
+        closeButton = SKShapeNode(circleOfRadius: 35)
+        closeButton.fillColor = .black
+        closeButton.alpha = 0.5
+        closeButton.zPosition = 10000
+
+        closeButton.position = CGPoint(
+            x: size.width - 50,
+            y: size.height - 100
+        )
+
+        let label = SKLabelNode(text: "X")
+        label.fontSize = 24
+        label.verticalAlignmentMode = .center
+        label.horizontalAlignmentMode = .center
+
+        closeButton.addChild(label)
+
+        addChild(closeButton)
+    }
+    
+    func openSaveSheet() {
+        guard let vc = getTopViewController() else { return }
+        
+        let saveVC = SaveSheetViewController(
+            nameExp: "nome",
+            frequencyHigh: audioList[2],
+            frequencyMedium: audioList[1],
+            frequencyLow: audioList[0],
+            pcm: audioList[3],
+            luminosity: audioList[4])
+        
+        
+        saveVC.modalPresentationStyle = .pageSheet
+        
+        if let sheet = saveVC.sheetPresentationController {
+            sheet.detents = [.medium(), .large()]
+            sheet.selectedDetentIdentifier = .large
+            sheet.prefersGrabberVisible = true
+        }
+        
+        vc.present(saveVC, animated: true)
+    }
+    
+    func getTopViewController() -> UIViewController? {
+        guard let window = self.view?.window else { return nil }
+        
+        var top = window.rootViewController
+        
+        while let presented = top?.presentedViewController {
+            top = presented
+        }
+        
+        return top
     }
 }

@@ -14,7 +14,19 @@ class SaveSheetViewController: UIViewController{
     
     let dataModel = DataModel.shared
     
+    let textField = UITextField()
+    
     var locationManager: CLLocationManager? = CLLocationManager()
+    
+    let closeButton = IconButtonView(
+        symbolName: "xmark",
+        backgroundColor: .lightGray
+    )
+
+    let confirmButton = IconButtonView(
+        symbolName: "checkmark",
+        backgroundColor: UIColor.systemTeal
+    )
     
     var nameExp: String
     var frequencyHigh: Float
@@ -34,6 +46,7 @@ class SaveSheetViewController: UIViewController{
         self.luminosity = luminosity
         self.latitude = latitude
         self.longitude = longitude
+        
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -43,8 +56,11 @@ class SaveSheetViewController: UIViewController{
     
     let label: UILabel = {
         let label = UILabel()
-        label.text = "Sheet"
-        label.textAlignment = .center
+        label.text = "Dê um nome para sua\nexperiência"
+        label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
+        label.textAlignment = .left
+        label.numberOfLines = 2
+        label.lineBreakMode = .byWordWrapping
         return label
     }()
     
@@ -52,59 +68,106 @@ class SaveSheetViewController: UIViewController{
     override func viewDidLoad() {
         super.viewDidLoad()
        
-        setupButton()
-        setupLabel()
         
+        setupButtons()
+        setupLabel()
+        setupTextField()
+        
+        navigationItem.hidesBackButton = true
+        navigationController?.navigationBar.isHidden = true
+        
+    }
+  
+    func setupButtons(){
+        closeButton.onTap = {
+            self.navigationController?.popToRootViewController(animated: true)
+        }
+
+        confirmButton.onTap = {
+            self.salvar()
+        }
+        
+        view.addSubview(closeButton)
+        view.addSubview(confirmButton)
+
+        closeButton.translatesAutoresizingMaskIntoConstraints = false
+        confirmButton.translatesAutoresizingMaskIntoConstraints = false
+
+        NSLayoutConstraint.activate([
+            
+            closeButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
+            closeButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            closeButton.widthAnchor.constraint(equalToConstant: 50),
+            closeButton.heightAnchor.constraint(equalToConstant: 50),
+            
+            confirmButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 16),
+            confirmButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+            confirmButton.widthAnchor.constraint(equalToConstant: 50),
+            confirmButton.heightAnchor.constraint(equalToConstant: 50)
+        ])
+    }
+    
+    func salvar() {
+        guard let locationManager = self.locationManager,
+              let location = locationManager.location else { return }
+        
+        guard let nome = textField.text, !nome.isEmpty else {
+               print("Nome vazio")
+               return
+           }
+        
+        dataModel.createSynesthesia(
+            name: nome,
+            frequencyHigh: frequencyHigh,
+            frequencyMedium: frequencyMedium,
+            frequencyLow: frequencyLow,
+            pcm: pcm,
+            latitude: location.coordinate.latitude,
+            longitude: location.coordinate.longitude,
+            luminosity: luminosity
+        )
+        
+        navigationController?.popToRootViewController(animated: true)
+    }
+    func setupTextField(){
+//        textField.frame = CGSize(width: <#T##CGFloat#>, height: <#T##CGFloat#>)
+        
+        self.view.addSubview(textField)
+        textField.placeholder = "Digite seu texto aqui"
+
+        textField.borderStyle = .roundedRect
+        textField.autocorrectionType = .no
+        textField.keyboardType = .default
+        textField.returnKeyType = .done
+        textField.font = UIFont.systemFont(ofSize: 20)
+        
+        textField.layer.cornerRadius = 12
+        textField.clipsToBounds = true
+        
+        textField.textColor = .cyan
+        textField.backgroundColor = .gray
+        textField.translatesAutoresizingMaskIntoConstraints = false
+        
+        NSLayoutConstraint.activate([
+            textField.leadingAnchor.constraint(equalTo: label.leadingAnchor),
+            textField.topAnchor.constraint(equalTo: label.bottomAnchor, constant: 40),
+            textField.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
+            textField.heightAnchor.constraint(equalToConstant: 40)
+        ])
     }
     
     func setupLabel() {
         view.addSubview(label)
         
         label.translatesAutoresizingMaskIntoConstraints = false
-        
         NSLayoutConstraint.activate([
-            label.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 20),
-            label.centerXAnchor.constraint(equalTo: view.centerXAnchor)
+            label.topAnchor.constraint(equalTo: closeButton.topAnchor, constant: 60),
+            label.leadingAnchor.constraint(equalTo: closeButton.leadingAnchor, constant: 20),
         ])
     }
     
-    func setupButton() {
-        view.addSubview(audioButton)
-        let buttonAcao = UIAction { _ in
-            guard let locationManager = self.locationManager,
-                  let location = locationManager.location else { return }
-            
-            self.dataModel.createSynesthesia(
-                    name: self.nameExp,
-                    frequencyHigh: self.frequencyHigh,
-                    frequencyMedium: self.frequencyMedium,
-                    frequencyLow: self.frequencyLow,
-                    pcm: self.pcm,
-                    latitude: location.coordinate.latitude,
-                    longitude: location.coordinate.longitude,
-                    luminosity: self.luminosity
-                )
-//            self.dismiss(animated: true)
-            self.navigationController?.popToRootViewController(animated: true)
-            
-        }
-        audioButton.configuration = .filled()
-        audioButton.configuration?.baseBackgroundColor = .red
-        audioButton.configuration?.title = "Salvar coreData"
-        //        audioButton.addTarget(self, action: #selector(speechAVM.buttonAction), for: .touchUpInside)
-        audioButton.addAction(buttonAcao, for: .touchUpInside)
-        
-        
-        audioButton.translatesAutoresizingMaskIntoConstraints = false
-        
-        NSLayoutConstraint.activate([
-            audioButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            audioButton.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -200),
-            audioButton.widthAnchor.constraint(equalToConstant: 200),
-            audioButton.heightAnchor.constraint(equalToConstant: 50)
-        ])
-    }
     
 }
 
 
+    

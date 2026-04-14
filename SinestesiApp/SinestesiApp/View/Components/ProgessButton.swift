@@ -1,0 +1,160 @@
+//
+//  ProgressButton.swift
+//  SinestesiApp
+//
+//  Created by Emanuela Caetano on 10/04/26.
+//
+
+//será um botão com uma progressBar ao redor, que ao pressionar, irá realizar a animação e seguir o fluxo
+
+import Foundation
+import UIKit
+import QuartzCore
+
+
+class ProgressButton: UIView{
+    @objc private var progressLayer = CAShapeLayer()
+    private var tracklayer = CAShapeLayer()
+    
+    var onTap: (() -> Void)?
+    
+    let button = UIButton()
+    
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        self.configureProgressViewToBeCircular()
+    }
+    
+    required init?(coder aDecoder: NSCoder) {
+        super.init(coder: aDecoder)
+        self.configureProgressViewToBeCircular()
+    }
+    
+    var setProgressColor: UIColor = UIColor.blue {
+        didSet {
+            progressLayer.strokeColor = setProgressColor.cgColor
+        }
+    }
+    
+    var setTrackColor: UIColor = UIColor.white {
+        didSet {
+            tracklayer.strokeColor = setTrackColor.cgColor
+        }
+    }
+    
+    //modificar o desenho
+    private var viewCGPath: CGPath? {
+        let path = UIBezierPath()
+        let cornerRadius: CGFloat = 2
+        path.move(to: CGPoint(x: bounds.midX - 20, y: bounds.minY - 20))
+        path.addLine(to: CGPoint(x: bounds.maxX - cornerRadius , y: bounds.midY))
+        path.addLine(to: CGPoint(x: bounds.midX - 10, y: bounds.maxY - cornerRadius + 10))
+        path.addLine(to: CGPoint(x: bounds.minX + cornerRadius - 30, y: bounds.midY ))
+        path.close()
+        
+        return path.cgPath
+        
+    }
+    
+    
+    // isso faz ela funcionar e o segundo endding precisa ser dinamico e animado
+    private func configureProgressViewToBeCircular() {
+        self.drawsView(using: tracklayer, startingPoint: 1.0, ending: 1.0)
+        self.drawsView(using: progressLayer, startingPoint: 10.0, ending: 1.0)
+        
+        self.addButton()
+    }
+    
+    private func drawsView(using shape: CAShapeLayer, startingPoint: CGFloat, ending: CGFloat) {
+        self.backgroundColor = UIColor.clear
+        self.layer.cornerRadius = self.frame.size.width/2.0
+        
+        shape.path = self.viewCGPath
+        shape.fillColor = UIColor.clear.cgColor
+        shape.strokeColor = setProgressColor.cgColor
+        shape.lineWidth = startingPoint
+        shape.strokeEnd = ending
+        
+        self.layer.addSublayer(shape)
+    }
+    
+    func setProgressWithAnimation(duration: TimeInterval) {
+        let animation = CABasicAnimation(keyPath: "strokeEnd")
+        animation.duration = duration
+        
+        animation.fromValue = 0 //start animation at point 0
+        animation.toValue = 1 //end animation at point specified
+        animation.timingFunction = CAMediaTimingFunction(name: CAMediaTimingFunctionName.linear)
+        //animation.strokeColor = UIColor.black.cgColor
+        print("chegou aqui")
+        progressLayer.strokeEnd = 0
+        progressLayer.add(animation, forKey: "animateCircle")
+        
+    }
+    
+    @objc func teste(){
+        print("é um botão")
+        setProgressWithAnimation(duration: 10)
+    }
+    
+    @objc func didTap(){
+        onTap?()
+        setProgressWithAnimation(duration: 10)
+    }
+    
+    
+    
+    func addButton(){
+        let config = UIImage.SymbolConfiguration(pointSize: 60, weight: .bold, scale: .medium)
+        let img = UIImage(systemName: "microphone.fill", withConfiguration: config)
+        
+        let buttonAcao = UIAction { _ in
+            self.didTap()
+        }
+        
+        //button.setImage(largeBoldDoc, for: .normal)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        button.setTitleColor(.white, for: .normal)
+        button.backgroundColor = .systemPink
+        //button.setImage(mic, for: .normal)
+        //button.setTitle(String(mic), for: .normal)//mudar para sfSymbol
+        button.backgroundColor = .clear
+        button.titleLabel?.textAlignment = .center
+        button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 14)
+        button.setImage(img, for: .normal)
+        button.tintColor = .white
+        
+        //let diamond = UIView()
+        let diamond = UIView(frame: button.bounds)
+        diamond.translatesAutoresizingMaskIntoConstraints = false
+        diamond.isUserInteractionEnabled = false // button will handle touches
+        // Handle it gracefully without force unwrapping
+        button.insertSubview(diamond, at:0)
+        
+        if let imgTopo = button.imageView{
+            button.bringSubviewToFront(imgTopo)
+        }
+        
+        button.sendSubviewToBack(diamond)
+        diamond.transform = CGAffineTransform(rotationAngle: CGFloat(Double.pi / 4))
+        diamond.backgroundColor = .blue
+        diamond.layer.cornerRadius = 10
+        diamond.widthAnchor.constraint(equalTo: button.widthAnchor).isActive = true
+        diamond.widthAnchor.constraint(equalTo: diamond.heightAnchor).isActive = true
+        diamond.centerXAnchor.constraint(equalTo: button.centerXAnchor).isActive = true
+        diamond.centerYAnchor.constraint(equalTo: button.centerYAnchor).isActive = true
+        
+        button.addTarget(self, action: #selector(didTap), for: .touchDown)
+        didTap()
+        
+        //button.addAction(act, for: .touchUpInside)
+        addSubview(button)
+        
+        // função para ser chamada após a animação seja concluida
+        func ValidaTime(){
+            //se o tempo da animação acabou, chama a experiência
+        }
+        
+        
+    }
+}

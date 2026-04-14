@@ -5,7 +5,6 @@ import CoreData
 
 
 class CoreDataController {
-    
 
     static let shared = CoreDataController()
     

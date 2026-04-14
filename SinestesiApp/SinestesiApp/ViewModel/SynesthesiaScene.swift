@@ -31,13 +31,15 @@ class SynesthesiaScene: SKScene {
     override func didMove(to view: SKView) {
         print("Nova cena criada")
         backgroundColor = UIColor(
-            red: 0.1 + CGFloat(audioList[3]) * 0.2,
-            green: 0.1 + CGFloat(audioList[3]) * 0.2,
-            blue: 0.2 + CGFloat(audioList[3]) * 0.2,
+            red:   CGFloat(audioList[3]) * 0.2,
+            green: CGFloat(audioList[3]) * 0.2,
+            blue:  CGFloat(audioList[3]) * 0.2,
             alpha: 1
         )
        
+     
         createShape()
+        addParticles()
         
     }
     
@@ -107,21 +109,31 @@ class SynesthesiaScene: SKScene {
     
     func addOptionObjct(object: ObjectsModel){
         
-//        addParticle(particle: particle!, object: object)
+        let glow = CGFloat(audioList[4])
+        object.shape.glowWidth = glow
+  
         if object.frequencyValue == .frequencyHigh {
-            linearMove(object: object, dx: object.dx ?? 0, dy: object.dy ?? 0, durationF: Double.random(in: 2.5...3.5) ,durationB: Double.random(in: 2.5...3.5))
+            
+            linearMove(
+                object: object,
+                dx: object.dx ?? CGFloat.random(in: -80...80),
+                dy: object.dy ?? CGFloat.random(in: -80...80),
+                durationF: Double.random(in: 2.0...3.5),
+                durationB: Double.random(in: 2.0...3.5)
+            )
+            
             object.zPosition = 2
-            object.shape.glowWidth = 5
-            addParticle(object)
+            object.shape.glowWidth = CGFloat(audioList[4]) * 20
+            
+//            addParticle(object)
         }
+        
         if object.frequencyValue == .frequencyMedium {
             circlularMove(object: object, duration: 2.0)
-            object.shape.glowWidth = 5
             object.zPosition = 1
         }
         
         if object.frequencyValue == .frequencyLow {
-            object.shape.glowWidth = 5
             object.zPosition = 0
         }
 //        parabolicMove(object: object, duration: 2.0)
@@ -144,10 +156,19 @@ class SynesthesiaScene: SKScene {
         
         let moveF = SKAction.move(by: CGVector(dx: dx, dy: dy), duration: durationF)
         let moveB = SKAction.move(by: CGVector(dx: -dx, dy: -dy), duration: durationB)
-        let moveBF = SKAction.sequence([moveF, moveB])
-        let repeatM = SKAction.repeatForever(moveBF)
-        object.run(repeatM)
+        
+        moveF.timingMode = .easeInEaseOut
+        moveB.timingMode = .easeInEaseOut
+        
+        let wait = SKAction.wait(forDuration: Double.random(in: 0.1...0.4))
+        
+        let sequence = SKAction.sequence([moveF, wait, moveB, wait])
+        
+        object.run(SKAction.repeatForever(sequence))
     }
+//
+    
+  
     
     func randomDirection() -> (CGFloat, CGFloat) {
         
@@ -169,6 +190,30 @@ class SynesthesiaScene: SKScene {
         let circle = UIBezierPath(roundedRect: CGRectMake((self.frame.width/2), CGRectGetMidY(self.frame), 120, 120), cornerRadius: 200)
         let circularMove = SKAction.follow(circle.cgPath, asOffset: false, orientToPath: false, duration: 5)
         object.run(SKAction.repeatForever(circularMove))
+    }
+    
+
+    func addParticles() {
+        guard let particle = SKEmitterNode(fileNamed: "SquareParticle") else { return }
+
+        particle.position = CGPoint(x: size.width / 2, y: size.height / 2)
+        particle.particlePositionRange = CGVector(dx: size.width, dy: size.height)
+
+        particle.particleBirthRate = CGFloat(audioList[3]) * 8
+
+        particle.particleAlpha = 0.05 + CGFloat(audioList[4]) * 0.1
+
+        particle.particleScale = 0.15
+        particle.particleScaleRange = 0.05
+
+        particle.particleSpeed = 10
+        particle.particleSpeedRange = 5
+
+        particle.particleBlendMode = .alpha
+
+        particle.zPosition = -10
+
+        addChild(particle)
     }
     
     func setupCloseButton() {

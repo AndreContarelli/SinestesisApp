@@ -6,11 +6,15 @@
 //
 
 import UIKit
+import CoreLocation
 
 class SaveSheetViewController: UIViewController{
+    
     let audioButton = UIButton()
     
-    let dataModel = DataModel.shared 
+    let dataModel = DataModel.shared
+    
+    var locationManager: CLLocationManager? = CLLocationManager()
     
     var nameExp: String
     var frequencyHigh: Float
@@ -18,14 +22,18 @@ class SaveSheetViewController: UIViewController{
     var frequencyLow: Float
     var pcm: Float
     var luminosity: Float
+    var latitude: Double
+    var longitude: Double
     
-    init(nameExp: String, frequencyHigh: Float, frequencyMedium: Float, frequencyLow: Float, pcm: Float, luminosity: Float) {
+    init(nameExp: String, frequencyHigh: Float, frequencyMedium: Float, frequencyLow: Float, pcm: Float, luminosity: Float, latitude: Double, longitude: Double) {
         self.nameExp = nameExp
         self.frequencyHigh = frequencyHigh
         self.frequencyMedium = frequencyMedium
         self.frequencyLow = frequencyLow
         self.pcm = pcm
         self.luminosity = luminosity
+        self.latitude = latitude
+        self.longitude = longitude
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -63,6 +71,8 @@ class SaveSheetViewController: UIViewController{
     func setupButton() {
         view.addSubview(audioButton)
         let buttonAcao = UIAction { _ in
+            guard let locationManager = self.locationManager,
+                  let location = locationManager.location else { return }
             
             self.dataModel.createSynesthesia(
                     name: self.nameExp,
@@ -70,11 +80,12 @@ class SaveSheetViewController: UIViewController{
                     frequencyMedium: self.frequencyMedium,
                     frequencyLow: self.frequencyLow,
                     pcm: self.pcm,
-                    latitude: 0,
-                    longitude: 0,
+                    latitude: location.coordinate.latitude,
+                    longitude: location.coordinate.longitude,
                     luminosity: self.luminosity
                 )
-            self.dismiss(animated: true)
+//            self.dismiss(animated: true)
+            self.navigationController?.popToRootViewController(animated: true)
             
         }
         audioButton.configuration = .filled()
@@ -93,6 +104,7 @@ class SaveSheetViewController: UIViewController{
             audioButton.heightAnchor.constraint(equalToConstant: 50)
         ])
     }
+    
 }
 
 

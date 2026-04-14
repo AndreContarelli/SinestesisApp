@@ -7,11 +7,13 @@
 
 import SpriteKit
 
+
 class SynesthesiaScene: SKScene {
     var circle = SKShapeNode(circleOfRadius: 70)
     var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
     var audioList: [Float]
-   
+    
+    
     var sensorsVM: SensorsViewModel
     var closeButton: SKShapeNode!
     
@@ -21,7 +23,7 @@ class SynesthesiaScene: SKScene {
         self.sensorsVM = SensorsViewModel(audioList: audioList)
         super.init(size: size)
     }
-
+    
     
     required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
@@ -36,8 +38,8 @@ class SynesthesiaScene: SKScene {
             blue:  CGFloat(audioList[3]) * 0.2,
             alpha: 1
         )
-       
-     
+        
+        
         createShape()
         addParticles()
         
@@ -82,7 +84,7 @@ class SynesthesiaScene: SKScene {
             addChild(listObjs[i])
             
         }
-//        print(listObjs[0])
+        //        print(listObjs[0])
         
     }
     
@@ -94,7 +96,7 @@ class SynesthesiaScene: SKScene {
         
         let scaledWidth = (object.sizeObj.width * maxScale) / 2
         let scaledHeight = (object.sizeObj.height * maxScale) / 2
-
+        
         let minX = safeFrame.minX + scaledWidth
         let maxX = safeFrame.maxX - scaledWidth
         let minY = safeFrame.minY + scaledHeight
@@ -111,7 +113,7 @@ class SynesthesiaScene: SKScene {
         
         let glow = CGFloat(audioList[4])
         object.shape.glowWidth = glow
-  
+        
         if object.frequencyValue == .frequencyHigh {
             
             linearMove(
@@ -125,7 +127,7 @@ class SynesthesiaScene: SKScene {
             object.zPosition = 2
             object.shape.glowWidth = CGFloat(audioList[4]) * 20
             
-//            addParticle(object)
+            //            addParticle(object)
         }
         
         if object.frequencyValue == .frequencyMedium {
@@ -136,7 +138,7 @@ class SynesthesiaScene: SKScene {
         if object.frequencyValue == .frequencyLow {
             object.zPosition = 0
         }
-//        parabolicMove(object: object, duration: 2.0)
+        //        parabolicMove(object: object, duration: 2.0)
         
         if object.isPulsing{
             pulseObject(pulseUbject: object, duration: 1.0)
@@ -149,7 +151,7 @@ class SynesthesiaScene: SKScene {
             object.addChild(particle)
         }
     }
-//
+    //
     //MARK: - Moviment Functions
     
     func linearMove(object: SKNode, dx: CGFloat, dy: CGFloat, durationF: Double, durationB: Double){
@@ -166,9 +168,9 @@ class SynesthesiaScene: SKScene {
         
         object.run(SKAction.repeatForever(sequence))
     }
-//
+    //
     
-  
+    
     
     func randomDirection() -> (CGFloat, CGFloat) {
         
@@ -192,27 +194,27 @@ class SynesthesiaScene: SKScene {
         object.run(SKAction.repeatForever(circularMove))
     }
     
-
+    
     func addParticles() {
         guard let particle = SKEmitterNode(fileNamed: "SquareParticle") else { return }
-
+        
         particle.position = CGPoint(x: size.width / 2, y: size.height / 2)
         particle.particlePositionRange = CGVector(dx: size.width, dy: size.height)
-
+        
         particle.particleBirthRate = CGFloat(audioList[3]) * 8
-
+        
         particle.particleAlpha = 0.05 + CGFloat(audioList[4]) * 0.1
-
+        
         particle.particleScale = 0.15
         particle.particleScaleRange = 0.05
-
+        
         particle.particleSpeed = 10
         particle.particleSpeedRange = 5
-
+        
         particle.particleBlendMode = .alpha
-
+        
         particle.zPosition = -10
-
+        
         addChild(particle)
     }
     
@@ -221,43 +223,69 @@ class SynesthesiaScene: SKScene {
         closeButton.fillColor = .black
         closeButton.alpha = 0.5
         closeButton.zPosition = 10000
-
+        
         closeButton.position = CGPoint(
             x: size.width - 50,
             y: size.height - 100
         )
-
+        
         let label = SKLabelNode(text: "X")
         label.fontSize = 24
         label.verticalAlignmentMode = .center
         label.horizontalAlignmentMode = .center
-
+        
         closeButton.addChild(label)
-
+        
         addChild(closeButton)
     }
     
     func openSaveSheet() {
-        guard let vc = getTopViewController() else { return }
-        
-        let saveVC = SaveSheetViewController(
-            nameExp: "nome",
-            frequencyHigh: audioList[2],
-            frequencyMedium: audioList[1],
-            frequencyLow: audioList[0],
-            pcm: audioList[3],
-            luminosity: audioList[4])
-        
-        
-        saveVC.modalPresentationStyle = .pageSheet
-        
-        if let sheet = saveVC.sheetPresentationController {
-            sheet.detents = [.medium(), .large()]
-            sheet.selectedDetentIdentifier = .large
-            sheet.prefersGrabberVisible = true
+        //        guard let vc = getTopViewController() else { return }
+        //
+        //        let saveVC = SaveSheetViewController(
+        //            nameExp: "nome",
+        //            frequencyHigh: audioList[2],
+        //            frequencyMedium: audioList[1],
+        //            frequencyLow: audioList[0],
+        //            pcm: audioList[3],
+        //            luminosity: audioList[4])
+        //
+        if let vc = self.view?.window?.rootViewController as? UINavigationController {
+            let nextVC = SaveSheetViewController(nameExp: "nome",
+                                                 frequencyHigh: audioList[2],
+                                                 frequencyMedium: audioList[1],
+                                                 frequencyLow: audioList[0],
+                                                 pcm: audioList[3],
+                                                 luminosity: audioList[4],
+                                                latitude: 0,
+                                                longitude: 0)
+            vc.pushViewController(nextVC, animated: true)
         }
         
-        vc.present(saveVC, animated: true)
+        //        if let viewController = self.view?.window?.rootViewController {
+        //            let saveSheet = SaveSheetViewController(nameExp: "nome",
+        //                                                    frequencyHigh: audioList[2],
+        //                                                    frequencyMedium: audioList[1],
+        //                                                    frequencyLow: audioList[0],
+        //                                                    pcm: audioList[3],
+        //                                                    luminosity: audioList[4])
+        ////            viewController.present(saveSheet, animated: true, completion: nil)
+        //
+        //
+        //                navigationController?.pushViewController(sinestesiaScene, animated: true)
+        //
+        //        }
+        
+        
+        //        saveVC.modalPresentationStyle = .pageSheet
+        //
+        //        if let sheet = saveVC.sheetPresentationController {
+        //            sheet.detents = [.medium(), v.large()]
+        //            sheet.selectedDetentIdentifier = .large
+        //            sheet.prefersGrabberVisible = true
+        //        }
+        //
+        //        vc.present(saveVC, animated: true)
     }
     
     func getTopViewController() -> UIViewController? {

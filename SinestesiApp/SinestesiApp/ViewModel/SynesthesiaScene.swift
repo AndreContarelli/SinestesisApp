@@ -11,16 +11,20 @@ import SpriteKit
 class SynesthesiaScene: SKScene {
     var circle = SKShapeNode(circleOfRadius: 70)
     var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
-    var audioList: [Float]
-    
     
     var sensorsVM: SensorsViewModel
     var closeButton: SKShapeNode!
+    var experience: ExperienceModel
     
-    init(size: CGSize, audioList: [Float]) {
-        self.audioList = audioList
-        print("audioList na SynestheseScene", audioList)
-        self.sensorsVM = SensorsViewModel(audioList: audioList)
+    init(size: CGSize, experience: ExperienceModel){
+        self.experience = experience
+        self.sensorsVM = SensorsViewModel(audioList: [
+            experience.frequencyLow,
+            experience.frequencyMedium,
+            experience.frequencyHigh,
+            experience.pcm,
+            experience.luminosity
+        ])
         super.init(size: size)
     }
     
@@ -33,9 +37,9 @@ class SynesthesiaScene: SKScene {
     override func didMove(to view: SKView) {
         print("Nova cena criada")
         backgroundColor = UIColor(
-            red:   CGFloat(audioList[3]) * 0.2,
-            green: CGFloat(audioList[3]) * 0.2,
-            blue:  CGFloat(audioList[3]) * 0.2,
+            red: CGFloat(experience.pcm) * 0.2,
+            green: CGFloat(experience.pcm) * 0.2,
+            blue: CGFloat(experience.pcm) * 0.2,
             alpha: 1
         )
         
@@ -111,7 +115,7 @@ class SynesthesiaScene: SKScene {
     
     func addOptionObjct(object: ObjectsModel){
         
-        let glow = CGFloat(audioList[4])
+        let glow = CGFloat(experience.luminosity)
         object.shape.glowWidth = glow
         
         if object.frequencyValue == .frequencyHigh {
@@ -125,7 +129,7 @@ class SynesthesiaScene: SKScene {
             )
             
             object.zPosition = 2
-            object.shape.glowWidth = CGFloat(audioList[4]) * 20
+            object.shape.glowWidth = CGFloat(experience.luminosity) * 20
             
             //            addParticle(object)
         }
@@ -201,9 +205,9 @@ class SynesthesiaScene: SKScene {
         particle.position = CGPoint(x: size.width / 2, y: size.height / 2)
         particle.particlePositionRange = CGVector(dx: size.width, dy: size.height)
         
-        particle.particleBirthRate = CGFloat(audioList[3]) * 8
+        particle.particleBirthRate = CGFloat(experience.pcm) * 8
         
-        particle.particleAlpha = 0.05 + CGFloat(audioList[4]) * 0.1
+        particle.particleAlpha = 0.05 + CGFloat(experience.luminosity) * 0.1
         
         particle.particleScale = 0.15
         particle.particleScaleRange = 0.05
@@ -250,16 +254,19 @@ class SynesthesiaScene: SKScene {
         //            pcm: audioList[3],
         //            luminosity: audioList[4])
         //
-        if let vc = self.view?.window?.rootViewController as? UINavigationController {
-            let nextVC = SaveSheetViewController(nameExp: "nome",
-                                                 frequencyHigh: audioList[2],
-                                                 frequencyMedium: audioList[1],
-                                                 frequencyLow: audioList[0],
-                                                 pcm: audioList[3],
-                                                 luminosity: audioList[4],
-                                                latitude: 0,
-                                                longitude: 0)
-            vc.pushViewController(nextVC, animated: true)
+        if let nav = self.view?.window?.rootViewController as? UINavigationController {
+            let nextVC = SaveSheetViewController(
+                nameExp: experience.name,
+                frequencyHigh: experience.frequencyHigh,
+                frequencyMedium: experience.frequencyMedium,
+                frequencyLow: experience.frequencyLow,
+                pcm: experience.pcm,
+                luminosity: experience.luminosity,
+                latitude: experience.latitude,
+                longitude: experience.longitude
+            )
+            
+            nav.pushViewController(nextVC, animated: true) // 👈 FALTAVA ISSO
         }
         
         //        if let viewController = self.view?.window?.rootViewController {

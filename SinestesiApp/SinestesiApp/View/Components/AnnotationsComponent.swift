@@ -14,12 +14,13 @@ class AnnotationsComponent: MKPointAnnotation {
     let mapItem: MKMapItem
     let id = UUID()
     var isSelected: Bool = false
-    
+
     init(mapItem: MKMapItem) {
         self.mapItem = mapItem
         super.init()
         self.coordinate =  mapItem.placemark.coordinate
     }
+    
     
     var name:String {
         mapItem.name ?? ""
@@ -31,6 +32,15 @@ class AnnotationsComponent: MKPointAnnotation {
     var address: String {
         "\(mapItem.placemark.thoroughfare ?? "") \(mapItem.placemark.locality ?? "") \(mapItem.placemark.countryCode ?? "")"
     }
+    
+    func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
+        if let annotation = view.annotation {
+           
+        }
+    }
+
+    
+    
     
 }
 

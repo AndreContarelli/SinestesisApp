@@ -15,6 +15,8 @@ class HomeViewController: UIViewController {
     let dataModel = DataModel.shared
     var location: CLLocation = CLLocation(latitude: 0, longitude: 0)
     
+    var array: [Synesthesia] = []
+    
     lazy var mapView: MKMapView = {
         let map = MKMapView()
         map.showsUserLocation = true
@@ -27,6 +29,7 @@ class HomeViewController: UIViewController {
         searchTextField.layer.cornerRadius = 20
         searchTextField.delegate = self
         searchTextField.clipsToBounds = true
+        searchTextField.textColor = .black
         searchTextField.backgroundColor = UIColor.white
         searchTextField.placeholder = "Search"
         searchTextField.leftView = UIView(frame: CGRect(x: 0,y: 0, width: 10, height: 0))
@@ -45,48 +48,47 @@ class HomeViewController: UIViewController {
         locationManager?.requestWhenInUseAuthorization()
         locationManager?.requestLocation()
         
+        
         setupButtonNewSynesthesi()
-//        setupButtonSearchSynesthesi()
+        
+        
+        //        setupButtonSearchSynesthesi()
         
     }
     
     override func viewDidAppear(_ animated: Bool) {
+        self.dataModel.getSynesthesia()
+        array = dataModel.allSynesthesia
         fetchCoreData()
     }
     
     
     func fetchCoreData(){
-        self.dataModel.getSynesthesia()
-        
-        let array = dataModel.allSynesthesia
-        print("Fetch chamado")
         for exp in array{
-            addPins(longitude: exp.longitude, latitude: exp.latitude)
+            addPins(longitude: exp.longitude, latitude: exp.latitude, name: exp.name ?? "")
             print("addPin", exp.longitude, exp.latitude)
-            
         }
-        
     }
     @objc func buttonActionNewSynesthesi(button: UIButton) {
         //guard let newLocation = userLocation.location else { return }
         //mapView.addAnnotation()
-//        guard let vc = getTopViewController() else { return }
+        //        guard let vc = getTopViewController() else { return }
         
-//        let saveVC = SheetViewController()
-//        
-//        
-//        saveVC.modalPresentationStyle = .pageSheet
-//        
-//        if let sheet = saveVC.sheetPresentationController {
-//            sheet.detents = [.medium(), .large()]
-//            sheet.selectedDetentIdentifier = .large
-//            sheet.prefersGrabberVisible = true
-//        }
-//        
-//        present(saveVC, animated: true)
+        //        let saveVC = SheetViewController()
+        //
+        //
+        //        saveVC.modalPresentationStyle = .pageSheet
+        //
+        //        if let sheet = saveVC.sheetPresentationController {
+        //            sheet.detents = [.medium(), .large()]
+        //            sheet.selectedDetentIdentifier = .large
+        //            sheet.prefersGrabberVisible = true
+        //        }
+        //
+        //        present(saveVC, animated: true)
         
         let sinestesiaScene = SheetViewController()
-            navigationController?.pushViewController(sinestesiaScene, animated: true)
+        navigationController?.pushViewController(sinestesiaScene, animated: true)
         
     }
     @objc func buttonActionSearchSynesthesi(button: UIButton) {
@@ -95,17 +97,17 @@ class HomeViewController: UIViewController {
     }
     
     func setMapConstants(){
-//        view.addSubview(searchTextField)
+        view.addSubview(searchTextField)
         view.addSubview(mapView)
-//        view.bringSubviewToFront(searchTextField)
-//        searchTextField.translatesAutoresizingMaskIntoConstraints = false
-//        
-//        searchTextField.topAnchor.constraint(equalTo: self.view.topAnchor, constant: 60).isActive = true
-//        searchTextField.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 20).isActive = true
-//        searchTextField.widthAnchor.constraint(equalToConstant: view.bounds.size.width/1.4).isActive = true
-//        searchTextField.heightAnchor.constraint(equalToConstant: view.bounds.size.height/16).isActive = true
-//        searchTextField.topAnchor.constraint(equalTo: view.topAnchor, constant: 60).isActive = true
-//        searchTextField.returnKeyType = .go
+        view.bringSubviewToFront(searchTextField)
+        searchTextField.translatesAutoresizingMaskIntoConstraints = false
+        
+        searchTextField.topAnchor.constraint(equalTo: self.view.topAnchor, constant: 60).isActive = true
+        searchTextField.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 20).isActive = true
+        searchTextField.widthAnchor.constraint(equalToConstant: view.bounds.size.width/1.4).isActive = true
+        searchTextField.heightAnchor.constraint(equalToConstant: view.bounds.size.height/16).isActive = true
+        searchTextField.topAnchor.constraint(equalTo: view.topAnchor, constant: 60).isActive = true
+        searchTextField.returnKeyType = .go
         
         mapView.translatesAutoresizingMaskIntoConstraints = false
         mapView.topAnchor.constraint(equalTo: self.view.topAnchor).isActive = true
@@ -130,35 +132,21 @@ class HomeViewController: UIViewController {
         @unknown default:
             print("ERRO")
         }
-    
+        
     }
-    private func findNearbyPlaces(by query: String){
+    private func findNearbyPlaces(by query: String, name: String){
         
-        mapView.removeAnnotations(mapView.annotations)
-        let request = MKLocalSearch.Request()
-        request.naturalLanguageQuery = query
-        request.region = mapView.region
-        
-        let search = MKLocalSearch(request: request)
-        search.start {response, error in
-            
-            guard let response = response, error == nil else {return}
-            let places = response.mapItems.map(AnnotationsComponent.init)
-            
-            places.forEach { place in
-                self.mapView.addAnnotation(place)
+        array.forEach { synesthesia in
+            print("\(synesthesia.name ?? "") and \(query)")
+            if synesthesia.name?.trimmingCharacters(in: .whitespaces) == query.trimmingCharacters(in: .whitespaces){
+                mapView.setCenter(CLLocationCoordinate2D(latitude: synesthesia.latitude, longitude: synesthesia.longitude), animated: true)
             }
-            
         }
-        guard let locationManager = locationManager,
-              let location = locationManager.location else { return }
-        
-        addPins(longitude: location.coordinate.longitude, latitude: location.coordinate.latitude)
         
     }
-    func addPins(longitude: Double, latitude: Double) {
+    func addPins(longitude: Double, latitude: Double, name: String) {
         let synesthesiaPin = MKPointAnnotation()
-        synesthesiaPin.title = "Synesthesia"
+        synesthesiaPin.title = name
         synesthesiaPin.coordinate = CLLocationCoordinate2D(
             latitude: latitude,
             longitude: longitude
@@ -167,6 +155,8 @@ class HomeViewController: UIViewController {
         //mapView(mapView, viewFor: synesthesiaPin)
         
     }
+    
+ 
     func setupButtonNewSynesthesi() {
         view.addSubview(audioButtonNewSynesthesi)
         if #available(iOS 26.0, *) {
@@ -231,8 +221,7 @@ extension HomeViewController: UITextFieldDelegate{
         let text = textField.text ?? ""
         if !text.isEmpty {
             textField.resignFirstResponder()
-            print(text)
-//            findNearbyPlaces(by: text)
+            findNearbyPlaces(by: text, name: "")
         }
         return true
     }

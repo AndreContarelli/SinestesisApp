@@ -29,10 +29,10 @@ class SheetViewController: UIViewController {
     var circleOnSceneView = ProgressButton(){
         
         didSet {
-            circleOnSceneView.frame = CGRect(x: view.bounds.midX - 20.0, y: 700, width: 100.0, height: 100.0)
+            circleOnSceneView.frame = CGRect(x: view.bounds.midX, y: view.bounds.minY, width: 1000.0, height: 1000.0)
             circleOnSceneView.setProgressColor = UIColor(displayP3Red: 50.0/255.0, green: 168.0/255.0, blue: 82.0/255.0, alpha: 1.0)
             circleOnSceneView.setTrackColor = UIColor(displayP3Red: 205.0/255.0, green: 247.0/255.0, blue: 212.0/255.0, alpha: 1.0)
-            circleOnSceneView.setProgressWithAnimation(duration: 10.0)
+            //circleOnSceneView.setProgressWithAnimation(duration: 10.0)
         }
     }
     
@@ -82,12 +82,7 @@ class SheetViewController: UIViewController {
         
         audioButton.addTarget(self, action: #selector(speechAVM.buttonAction), for: .touchUpInside)
         audioButton.addAction(buttonAcao, for: .touchUpInside)
-        //        circleOnSceneView.onTap = { [weak self] in
-        //            guard let self = self else { return }
-        //            self.speechAVM.buttonAction()
-        //            self.buttonClick = true
-        //            self.iniciarTimer()
-        //        }
+
         
     }
     
@@ -98,7 +93,8 @@ class SheetViewController: UIViewController {
         
         NSLayoutConstraint.activate([
             circleOnSceneView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            circleOnSceneView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+//            circleOnSceneView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            circleOnSceneView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -50),
             circleOnSceneView.widthAnchor.constraint(equalToConstant: 120),
             circleOnSceneView.heightAnchor.constraint(equalToConstant: 120)
         ])
@@ -112,30 +108,7 @@ class SheetViewController: UIViewController {
         }
     }
     
-    //
-    //        func setupButton() {
-    //            view.addSubview(circleOnSceneView)
-    //            let buttonAcao = UIAction { _ in
-    //                self.speechAVM.buttonAction()
-    //                self.buttonClick = true
-    //                self.iniciarTimer()
-    //            }
-    //            audioButton.configuration = .filled()
-    //            audioButton.configuration?.baseBackgroundColor = .red
-    //            audioButton.configuration?.title = "Captar audio!"
-    //            //        audioButton.addTarget(self, action: #selector(speechAVM.buttonAction), for: .touchUpInside)
-    //            audioButton.addAction(buttonAcao, for: .touchUpInside)
-    //
-    //
-    //            audioButton.translatesAutoresizingMaskIntoConstraints = false
-    //
-    //            NSLayoutConstraint.activate([
-    //                audioButton.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-    //                audioButton.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -200),
-    //                audioButton.widthAnchor.constraint(equalToConstant: 200),
-    //                audioButton.heightAnchor.constraint(equalToConstant: 50)
-    //            ])
-    //        }
+    
     
     func navigateToSecondScreen() {
         let sinestesiaScene = SynesthesiaViewController(speechVM: speechAVM)
@@ -145,8 +118,4 @@ class SheetViewController: UIViewController {
     
 }
 
-//
-//#Preview{
-//    var view = SheetViewController()
-//    view
-//}
+

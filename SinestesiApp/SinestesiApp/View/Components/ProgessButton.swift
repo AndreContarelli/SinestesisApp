@@ -30,6 +30,16 @@ class ProgressButton: UIView{
         self.configureProgressViewToBeCircular()
     }
     
+    override func layoutSubviews(){
+        super.layoutSubviews()
+        let path = self.viewCGPath
+        tracklayer.path = path
+        progressLayer.path = path
+        progressLayer.strokeEnd = 0.0
+        
+        button.center = CGPoint(x: bounds.midX, y: bounds.midY)
+    }
+    
     var setProgressColor: UIColor = UIColor.blue {
         didSet {
             progressLayer.strokeColor = setProgressColor.cgColor
@@ -45,16 +55,34 @@ class ProgressButton: UIView{
     //modificar o desenho
     private var viewCGPath: CGPath? {
         let path = UIBezierPath()
-        let cornerRadius: CGFloat = 2
-        path.move(to: CGPoint(x: bounds.midX - 20, y: bounds.minY - 20))
-        path.addLine(to: CGPoint(x: bounds.maxX - cornerRadius , y: bounds.midY))
-        path.addLine(to: CGPoint(x: bounds.midX - 10, y: bounds.maxY - cornerRadius + 10))
-        path.addLine(to: CGPoint(x: bounds.minX + cornerRadius - 30, y: bounds.midY ))
+        
+        let size: CGFloat = 60
+        let midX = bounds.midX
+        let midY = bounds.midY
+        
+        //let altura = bounds.width + 200
+        //let cornerRadius: CGFloat = 10
+        path.move(to: CGPoint(x: midX, y: midY - size))
+        path.addLine(to: CGPoint(x: midX + size, y: midY))
+        path.addLine(to: CGPoint(x: midX, y: midY + size))
+        path.addLine(to: CGPoint(x: midX - size, y: midY))
         path.close()
         
         return path.cgPath
         
     }
+//    private var viewCGPath: CGPath? {
+//        let path = UIBezierPath()
+//        let cornerRadius: CGFloat = 2
+//        path.move(to: CGPoint(x: bounds.midX - 20, y: bounds.minY - 20))
+//        path.addLine(to: CGPoint(x: bounds.maxX - cornerRadius , y: bounds.midY))
+//        path.addLine(to: CGPoint(x: bounds.midX - 10, y: bounds.maxY - cornerRadius + 10))
+//        path.addLine(to: CGPoint(x: bounds.minX + cornerRadius - 30, y: bounds.midY ))
+//        path.close()
+//        
+//        return path.cgPath
+//        
+//    }
     
     
     // isso faz ela funcionar e o segundo endding precisa ser dinamico e animado
@@ -92,14 +120,17 @@ class ProgressButton: UIView{
         
     }
     
+    func stopAnimation() {
+        progressLayer.removeAnimation(forKey: "animateCircle")
+        progressLayer.strokeEnd = 0
+    }
+    
     @objc func teste(){
         print("é um botão")
-        setProgressWithAnimation(duration: 10)
     }
     
     @objc func didTap(){
         onTap?()
-        setProgressWithAnimation(duration: 10)
     }
     
     
@@ -148,12 +179,19 @@ class ProgressButton: UIView{
         didTap()
         
         //button.addAction(act, for: .touchUpInside)
+        
+        button.addTarget(self, action: #selector(handleTouchDown), for: .touchDown)
+        button.addTarget(self, action: #selector(handleTouchUp), for: [.touchUpInside, .touchUpOutside, .touchCancel])
         addSubview(button)
         
-        // função para ser chamada após a animação seja concluida
-        func ValidaTime(){
-            //se o tempo da animação acabou, chama a experiência
-        }
+    }
+    @objc func handleTouchDown() {
+        onTap?()
+        //startAnimation()
+        setProgressWithAnimation(duration: 10)
+    }
+    @objc func handleTouchUp() {
+        stopAnimation()
         
         
     }

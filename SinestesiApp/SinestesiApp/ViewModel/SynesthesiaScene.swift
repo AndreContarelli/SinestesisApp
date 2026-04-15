@@ -48,12 +48,12 @@ class SynesthesiaScene: SKScene {
             alpha: 1
         )
         loadTimer()
-        
-        
         createShape()
         addParticles()
         
     }
+    
+    
     
 //    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
 //        guard let touch = touches.first else { return }
@@ -256,8 +256,7 @@ class SynesthesiaScene: SKScene {
     
     @objc func openSaveSheet() {
         runCount += 1
-        print("contagem", runCount)
-        print("coreData", isCoreData)
+
         if runCount == 3 && !isCoreData{
             if let nav = self.view?.window?.rootViewController as? UINavigationController {
                 let nextVC = SaveSheetViewController(
@@ -271,12 +270,16 @@ class SynesthesiaScene: SKScene {
                     longitude: experience.longitude
                 )
                 
+                
                 nav.pushViewController(nextVC, animated: true)
+                runCount = 0
+                timer?.invalidate()
             }
         }
         
-
     }
+    
+   
     
     func getTopViewController() -> UIViewController? {
         guard let window = self.view?.window else { return nil }

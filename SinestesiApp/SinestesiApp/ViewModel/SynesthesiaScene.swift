@@ -115,8 +115,8 @@ class SynesthesiaScene: SKScene {
     
     func addOptionObjct(object: ObjectsModel){
         
-        let glow = CGFloat(audioList[4])
-        object.shape.glowWidth = glow / 2
+        let glow = CGFloat(experience.luminosity)
+        object.shape.glowWidth = glow
         
         if object.frequencyValue == .frequencyHigh {
             
@@ -137,7 +137,6 @@ class SynesthesiaScene: SKScene {
         if object.frequencyValue == .frequencyMedium {
             circlularMove(object: object, duration: 2.0)
             object.zPosition = 1
-            object.shape.glowWidth = glow / 5
         }
         
         if object.frequencyValue == .frequencyLow {

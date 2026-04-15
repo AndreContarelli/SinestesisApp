@@ -80,7 +80,18 @@ class SaveSheetViewController: UIViewController{
   
     func setupButtons(){
         closeButton.onTap = {
-            self.navigationController?.popToRootViewController(animated: true)
+            let alerta = UIAlertController(title: "Deseja descartar essa experiência?", message: "", preferredStyle: .alert)
+            let actionCancelar = UIAlertAction(title: "Sim", style: .default){ _ in
+                self.navigationController?.popToRootViewController(animated: true)
+            }
+            // 2. Adicionar botões (Ações)
+            alerta.addAction(actionCancelar)
+            alerta.addAction(UIAlertAction(title: "Não", style: .destructive))
+//            alerta.addAction(UIAlertAction(title: "teste", style: .default))
+
+            self.present(alerta, animated: true, completion: nil)
+
+            
         }
 
         confirmButton.onTap = {

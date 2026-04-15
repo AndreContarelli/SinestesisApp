@@ -81,7 +81,7 @@ class SynesthesiaScene: SKScene {
     
     func createShape() {
         removeAllChildren()
-        setupCloseButton()
+//        setupCloseButton()
         let listObjs = sensorsVM.createObjects()
         for i in 0..<listObjs.count {
             

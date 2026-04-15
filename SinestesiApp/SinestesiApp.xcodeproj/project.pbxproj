@@ -282,7 +282,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4F35V4FS9S;
+				DEVELOPMENT_TEAM = LCN93X22N5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Esse app precisa do acesso da sua câmera para capturar a luminosidade do ambiente";
@@ -321,7 +321,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4F35V4FS9S;
+				DEVELOPMENT_TEAM = LCN93X22N5;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Esse app precisa do acesso da sua câmera para capturar a luminosidade do ambiente";

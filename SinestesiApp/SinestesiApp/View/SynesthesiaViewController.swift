@@ -45,6 +45,7 @@ class SynesthesiaViewController: UIViewController{
         if let experience = self.experience{
             exp = experience
             isCoreData = true
+            navigationController?.navigationBar.isHidden = false
         } else if let speechVM = self.speechVM {
             exp = ExperienceModel(
                 frequencyHigh: speechVM.audioList[2],
@@ -57,6 +58,8 @@ class SynesthesiaViewController: UIViewController{
                 name: "Experiencia Atual"
             )
             
+            navigationController?.navigationBar.isHidden = true
+            
         } else {
             return
         }
@@ -64,9 +67,10 @@ class SynesthesiaViewController: UIViewController{
         let skView = SKView(frame: self.view.bounds)
         self.view.addSubview(skView)
         let scene = SynesthesiaScene(size: skView.bounds.size, experience: exp, isCoreData: isCoreData)
-        scene.scaleMode = .resizeFill
+        scene.scaleMode = .aspectFill
         skView.presentScene(scene)
         
+
     }
 }
 

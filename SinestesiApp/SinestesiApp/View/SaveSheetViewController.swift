@@ -77,6 +77,10 @@ class SaveSheetViewController: UIViewController{
         navigationController?.navigationBar.isHidden = true
         
     }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        navigationController?.navigationBar.isHidden = false
+    }
   
     func setupButtons(){
         closeButton.onTap = {

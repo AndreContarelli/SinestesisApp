@@ -15,8 +15,12 @@ class SynesthesiaScene: SKScene {
     var sensorsVM: SensorsViewModel
     var closeButton: SKShapeNode!
     var experience: ExperienceModel
+    var timer: Timer?
+    var runCount: Int = 0
     
-    init(size: CGSize, experience: ExperienceModel){
+    var isCoreData: Bool
+    
+    init(size: CGSize, experience: ExperienceModel, isCoreData: Bool){
         self.experience = experience
         self.sensorsVM = SensorsViewModel(audioList: [
             experience.frequencyLow,
@@ -25,6 +29,7 @@ class SynesthesiaScene: SKScene {
             experience.pcm,
             experience.luminosity
         ])
+        self.isCoreData = isCoreData
         super.init(size: size)
     }
     
@@ -42,6 +47,7 @@ class SynesthesiaScene: SKScene {
             blue: CGFloat(experience.pcm) * 0.2,
             alpha: 1
         )
+        loadTimer()
         
         
         createShape()
@@ -49,20 +55,20 @@ class SynesthesiaScene: SKScene {
         
     }
     
-    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
-        guard let touch = touches.first else { return }
-        
-        let location = touch.location(in: self)
-        
-        let distance = hypot(
-            location.x - closeButton.position.x,
-            location.y - closeButton.position.y
-        )
-        
-        if distance <= 35 {
-            openSaveSheet()
-        }
-    }
+//    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+//        guard let touch = touches.first else { return }
+//        
+//        let location = touch.location(in: self)
+//        
+//        let distance = hypot(
+//            location.x - closeButton.position.x,
+//            location.y - closeButton.position.y
+//        )
+//        
+//        if distance <= 35 {
+//            loadTimer()
+//        }
+//    }
     
     func pulseObject(pulseUbject: SKNode, duration: Double ){
         
@@ -243,56 +249,33 @@ class SynesthesiaScene: SKScene {
         addChild(closeButton)
     }
     
-    func openSaveSheet() {
-        //        guard let vc = getTopViewController() else { return }
-        //
-        //        let saveVC = SaveSheetViewController(
-        //            nameExp: "nome",
-        //            frequencyHigh: audioList[2],
-        //            frequencyMedium: audioList[1],
-        //            frequencyLow: audioList[0],
-        //            pcm: audioList[3],
-        //            luminosity: audioList[4])
-        //
-        if let nav = self.view?.window?.rootViewController as? UINavigationController {
-            let nextVC = SaveSheetViewController(
-                nameExp: experience.name,
-                frequencyHigh: experience.frequencyHigh,
-                frequencyMedium: experience.frequencyMedium,
-                frequencyLow: experience.frequencyLow,
-                pcm: experience.pcm,
-                luminosity: experience.luminosity,
-                latitude: experience.latitude,
-                longitude: experience.longitude
-            )
-            
-            nav.pushViewController(nextVC, animated: true) // 👈 FALTAVA ISSO
+    
+    func loadTimer(){
+        timer = Timer.scheduledTimer(timeInterval: 1.0, target: self, selector: #selector(openSaveSheet), userInfo: nil, repeats: true)
+    }
+    
+    @objc func openSaveSheet() {
+        runCount += 1
+        print("contagem", runCount)
+        print("coreData", isCoreData)
+        if runCount == 3 && !isCoreData{
+            if let nav = self.view?.window?.rootViewController as? UINavigationController {
+                let nextVC = SaveSheetViewController(
+                    nameExp: experience.name,
+                    frequencyHigh: experience.frequencyHigh,
+                    frequencyMedium: experience.frequencyMedium,
+                    frequencyLow: experience.frequencyLow,
+                    pcm: experience.pcm,
+                    luminosity: experience.luminosity,
+                    latitude: experience.latitude,
+                    longitude: experience.longitude
+                )
+                
+                nav.pushViewController(nextVC, animated: true)
+            }
         }
         
-        //        if let viewController = self.view?.window?.rootViewController {
-        //            let saveSheet = SaveSheetViewController(nameExp: "nome",
-        //                                                    frequencyHigh: audioList[2],
-        //                                                    frequencyMedium: audioList[1],
-        //                                                    frequencyLow: audioList[0],
-        //                                                    pcm: audioList[3],
-        //                                                    luminosity: audioList[4])
-        ////            viewController.present(saveSheet, animated: true, completion: nil)
-        //
-        //
-        //                navigationController?.pushViewController(sinestesiaScene, animated: true)
-        //
-        //        }
-        
-        
-        //        saveVC.modalPresentationStyle = .pageSheet
-        //
-        //        if let sheet = saveVC.sheetPresentationController {
-        //            sheet.detents = [.medium(), v.large()]
-        //            sheet.selectedDetentIdentifier = .large
-        //            sheet.prefersGrabberVisible = true
-        //        }
-        //
-        //        vc.present(saveVC, animated: true)
+
     }
     
     func getTopViewController() -> UIViewController? {

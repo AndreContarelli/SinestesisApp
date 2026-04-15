@@ -8,7 +8,7 @@
 import MapKit
 import UIKit
 
-class HomeViewController: UIViewController {
+class HomeViewController: UIViewController, UITextFieldDelegate {
     let audioButtonNewSynesthesi = UIButton()
     let audioButtonSearchSynesthesi = UIButton()
     var locationManager: CLLocationManager?
@@ -41,31 +41,31 @@ class HomeViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        //mapView.delegate = self
+        mapView.delegate = self
         setMapConstants()
         locationManager = CLLocationManager()
         locationManager?.delegate = self
         locationManager?.requestWhenInUseAuthorization()
         locationManager?.requestLocation()
-        
-        
+
         setupButtonNewSynesthesi()
-        
-        
-        //        setupButtonSearchSynesthesi()
-        
     }
     
     override func viewDidAppear(_ animated: Bool) {
         self.dataModel.getSynesthesia()
         array = dataModel.allSynesthesia
+        
+        mapView.removeAnnotations(mapView.annotations)
         fetchCoreData()
     }
+    
+ 
+    
     
     
     func fetchCoreData(){
         for exp in array{
-            addPins(longitude: exp.longitude, latitude: exp.latitude, name: exp.name ?? "")
+            addPins(exp: exp)
             print("addPin", exp.longitude, exp.latitude)
         }
     }
@@ -144,18 +144,20 @@ class HomeViewController: UIViewController {
         }
         
     }
-    func addPins(longitude: Double, latitude: Double, name: String) {
-        let synesthesiaPin = MKPointAnnotation()
-        synesthesiaPin.title = name
+ 
+    
+    func addPins(exp: Synesthesia) {
+        let synesthesiaPin = SynesthesiaAnnotation()
+        synesthesiaPin.title = exp.name
         synesthesiaPin.coordinate = CLLocationCoordinate2D(
-            latitude: latitude,
-            longitude: longitude
+            latitude: exp.latitude,
+            longitude: exp.longitude
         )
+        synesthesiaPin.experience = exp
         mapView.addAnnotation(synesthesiaPin)
-        //mapView(mapView, viewFor: synesthesiaPin)
-        
     }
     
+
  
     func setupButtonNewSynesthesi() {
         view.addSubview(audioButtonNewSynesthesi)
@@ -215,32 +217,32 @@ extension HomeViewController: CLLocationManagerDelegate{
     }
 }
 
-extension HomeViewController: UITextFieldDelegate{
-    
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        let text = textField.text ?? ""
-        if !text.isEmpty {
-            textField.resignFirstResponder()
-            findNearbyPlaces(by: text, name: "")
-        }
-        return true
+extension HomeViewController: MKMapViewDelegate {
+
+    func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
+        
+        guard let annotation = view.annotation as? SynesthesiaAnnotation else { return }
+        guard let exp = annotation.experience else { return }
+
+        let experience = ExperienceModel(
+            frequencyHigh: exp.frequencyHigh,
+            frequencyMedium: exp.frequencyMedium,
+            frequencyLow: exp.frequencyLow,
+            pcm: exp.pcm,
+            luminosity: exp.luminosity,
+            latitude: exp.latitude,
+            longitude: exp.longitude,
+            name: exp.name ?? ""
+        )
+
+        let sinestesiaScene = SynesthesiaViewController(experience: experience)
+        navigationController?.pushViewController(sinestesiaScene, animated: true)
+
+        mapView.deselectAnnotation(annotation, animated: true)
     }
 }
 
-//extension HomeViewController: MKMapViewDelegate {
-//
-//    internal func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
-//        var annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: "Synesthesia")
-//        if annotationView == nil {
-//            annotationView = MKAnnotationView(annotation: annotation, reuseIdentifier:  "Synesthesia")
-//        }
-//        else{
-//            annotationView?.annotation = annotation
-//        }
-//
-//        if annotation.title == "Synesthesia" {
-//            annotationView?.image = UIImage(named: "test")
-//        }
-//        return annotationView
-//    }
-//}
+
+
+
+

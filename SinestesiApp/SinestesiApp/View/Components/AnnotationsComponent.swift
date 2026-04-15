@@ -19,6 +19,7 @@ class AnnotationsComponent: MKPointAnnotation {
         self.mapItem = mapItem
         super.init()
         self.coordinate =  mapItem.placemark.coordinate
+        
     }
     
     var name:String {

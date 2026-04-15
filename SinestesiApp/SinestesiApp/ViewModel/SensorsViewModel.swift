@@ -194,12 +194,12 @@ class SensorsViewModel {
         // lista = []
         if temperature > 4000{
             // cor quente
-            color = [.red, .green, .yellow]
+            color = [.redHot, .yellowHot, .blueHot]
             return color
         }
         else if temperature > 2000{
             // cor media
-            color = [.red, .blue, .white]
+            color = [.redNeutro, .blueNeutro, .yellowNeutro]
             return color
         }
         else{

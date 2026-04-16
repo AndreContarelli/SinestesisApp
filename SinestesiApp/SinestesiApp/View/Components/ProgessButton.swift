@@ -216,7 +216,7 @@ class ProgressButton: UIView{
     @objc func touchDownFunc() {
         
         //startAnimation()
-        setProgressWithAnimation(duration: 12)
+        setProgressWithAnimation(duration: 10)
         didTap()
         onTap?()
     }

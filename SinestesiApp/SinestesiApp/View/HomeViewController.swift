@@ -38,20 +38,26 @@ class HomeViewController: UIViewController{
             string: "Search",
             attributes: [
                 .foregroundColor: UIColor.black,
-                .font: UIFont.systemFont(ofSize: 20, weight: .regular)
+                .font: UIFont.systemFont(ofSize: 20, weight: .regular),
             ]
         )
         
         let icon = UIImageView(image: UIImage(systemName: "magnifyingglass"))
         icon.tintColor = .black
         icon.contentMode = .scaleAspectFit
-        icon.frame = CGRect(x: 0, y: 0, width: 40, height: 20)
 
-        searchTextField.leftView = icon
+        let leftView = UIView(frame: CGRect(x: 0, y: 0, width: 45, height: 20))
+
+        icon.frame = CGRect(x: 10, y: 0, width: 35, height: 20)
+        leftView.addSubview(icon)
+
+        searchTextField.leftView = leftView
         searchTextField.leftViewMode = .always
         
         return searchTextField
     }()
+    
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -154,11 +160,14 @@ class HomeViewController: UIViewController{
         view.bringSubviewToFront(searchTextField)
         searchTextField.translatesAutoresizingMaskIntoConstraints = false
         
-        searchTextField.topAnchor.constraint(equalTo: self.view.topAnchor, constant: 60).isActive = true
-        searchTextField.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 20).isActive = true
-        searchTextField.widthAnchor.constraint(equalToConstant: view.bounds.size.width/1.4).isActive = true
-        searchTextField.heightAnchor.constraint(equalToConstant: view.bounds.size.height/16).isActive = true
-        searchTextField.topAnchor.constraint(equalTo: view.topAnchor, constant: 60).isActive = true
+        NSLayoutConstraint.activate([
+        searchTextField.topAnchor.constraint(equalTo: self.view.topAnchor, constant: 60),
+        searchTextField.leadingAnchor.constraint(equalTo: self.view.leadingAnchor, constant: 40),
+        searchTextField.trailingAnchor.constraint(equalTo: self.view.trailingAnchor, constant: -40),
+//        searchTextField.widthAnchor.constraint(equalToConstant: view.bounds.size.width/1.4),
+        searchTextField.heightAnchor.constraint(equalToConstant: view.bounds.size.height/16),
+        searchTextField.topAnchor.constraint(equalTo: view.topAnchor, constant: 60),
+        ])
         searchTextField.returnKeyType = .go
         
         mapView.translatesAutoresizingMaskIntoConstraints = false
@@ -214,23 +223,30 @@ class HomeViewController: UIViewController{
     func setupButtonNewSynesthesi() {
         view.addSubview(audioButtonNewSynesthesi)
         if #available(iOS 26.0, *) {
-            audioButtonNewSynesthesi.cornerConfiguration = .capsule()
+//            audioButtonNewSynesthesi.cornerConfiguration = .capsule()
             audioButtonNewSynesthesi.configuration = .clearGlass()
         }else{
             audioButtonNewSynesthesi.configuration = .filled()
         }
-        
+    
         var config = UIButton.Configuration.filled()
         
         config.baseBackgroundColor = .blueNeutro
         config.baseForegroundColor = .black
-        config.image = UIImage(systemName: "plus")
+    
+        let symbol = UIImage(systemName: "xmark")
+
+
+        if let symbol = symbol, let cgImage = symbol.cgImage {
+            let rotatedImage = UIImage(cgImage: cgImage, scale: symbol.scale, orientation: .leftMirrored)
+            config.image = rotatedImage
+        }
         
-        config.cornerStyle = .capsule
         audioButtonNewSynesthesi.configuration = config
         
-        
-        
+        audioButtonNewSynesthesi.layer.cornerRadius = 10
+        let angulo = CGFloat.pi / 1.35
+        audioButtonNewSynesthesi.transform = CGAffineTransform(rotationAngle: angulo)
         audioButtonNewSynesthesi.addTarget(self, action: #selector(buttonActionNewSynesthesi), for: .touchUpInside)
         
         audioButtonNewSynesthesi.translatesAutoresizingMaskIntoConstraints = false
@@ -238,10 +254,11 @@ class HomeViewController: UIViewController{
         NSLayoutConstraint.activate([
             audioButtonNewSynesthesi.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -30),
             audioButtonNewSynesthesi.bottomAnchor.constraint(equalTo: view.bottomAnchor, constant: -60),
-            audioButtonNewSynesthesi.widthAnchor.constraint(equalToConstant: 50),
-            audioButtonNewSynesthesi.heightAnchor.constraint(equalToConstant: 50)
+            audioButtonNewSynesthesi.widthAnchor.constraint(equalToConstant: 60),
+            audioButtonNewSynesthesi.heightAnchor.constraint(equalToConstant: 60)
         ])
     }
+    
     func setupButtonSearchSynesthesi() {
         view.addSubview(audioButtonSearchSynesthesi)
         if #available(iOS 26.0, *) {

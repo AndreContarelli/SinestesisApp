@@ -25,22 +25,45 @@
 
         }
         
-        func criarTriangulo(tamanho: CGSize, cor: UIColor) -> SKShapeNode {
+
+        func criarTriangulo(lado: CGFloat, cornerRadius: CGFloat) -> SKShapeNode {
             let path = CGMutablePath()
             
-            // Define os pontos do triângulo (começando do centro 0,0)
-            // Exemplo: Triângulo Isósceles
-            path.move(to: CGPoint(x: 0, y: tamanho.height / 2)) // Topo
-            path.addLine(to: CGPoint(x: -tamanho.width / 2, y: -tamanho.height / 2)) // Inferior Esquerdo
-            path.addLine(to: CGPoint(x: tamanho.width / 2, y: -tamanho.height / 2)) // Inferior Direito
-            path.closeSubpath() // Fecha o triângulo ligando o último ponto ao primeiro
+            // Altura do triângulo equilátero: lado * sqrt(3) / 2
+            let altura = lado * sqrt(3) / 2
             
-            let triangulo = SKShapeNode(path: path)
-            triangulo.fillColor = cor
-            triangulo.strokeColor = .clear // Remove a borda, se desejar
+            // Pontos do triângulo equilátero centrados na origem (0,0)
+            // O vértice superior é h * 2/3 acima da origem, e a base é h * 1/3 abaixo.
+            let top = CGPoint(x: 0, y: altura * 2/3)
+            let bottomLeft = CGPoint(x: -lado / 2, y: -altura * 1/3)
+            let bottomRight = CGPoint(x: lado / 2, y: -altura * 1/3)
             
-            return triangulo
+            // Começa próximo ao topo, mas abaixo devido ao cornerRadius
+            path.move(to: CGPoint(x: 0, y: altura * 2/3 ))
+            
+            // Desenha as bordas com arcos (arredondamento)
+            // Topo -> Bottom Right
+            path.addArc(tangent1End: top, tangent2End: bottomRight, radius: 6)
+            
+            // Bottom Right -> Bottom Left
+            path.addArc(tangent1End: bottomRight, tangent2End: bottomLeft, radius: 6)
+            
+            // Bottom Left -> Topo
+            path.addArc(tangent1End: bottomLeft, tangent2End: top, radius: 6)
+            
+            path.closeSubpath()
+            
+            return SKShapeNode(path: path)
         }
+
+        // Exemplo de uso:
+        // let meuTriangulo = criarTrianguloEquilatero(lado: 100, cornerRadius: 10)
+        // meuTriangulo.fillColor = .white
+        // scene.addChild(meuTriangulo)
+
+        // Exemplo de uso:
+        // let meuTriangulo = criarTriangulo(tamanho: CGSize(width: 100, height: 100), cor: .blue)
+
         
         func createObjects() -> [ObjectsModel]{
             
@@ -96,7 +119,8 @@
                 let dx = CGFloat.random(in: -speed...speed)
                 let dy = CGFloat.random(in: -speed...speed)
                 
-                let triangulo = criarTriangulo(tamanho: CGSize(width: 20 * multiplicador, height: 40 * multiplicador), cor: .brown)
+                let triangulo = criarTriangulo(lado: CGFloat(20 * multiplicador), cornerRadius: 10)
+                triangulo.lineWidth = 0
 
                 let object = ObjectsModel(
                     shape: triangulo,
@@ -127,7 +151,8 @@
                 )
               
            
-                let square = SKShapeNode(rectOf: CGSize(width: 20 * multiplicador, height: 20 * multiplicador))
+                let square = SKShapeNode(rectOf: CGSize(width: 20 * multiplicador, height: 20 * multiplicador), cornerRadius: 10)
+                square.lineWidth = 0
                 
                 let object = ObjectsModel(
                     shape: square,
@@ -159,6 +184,7 @@
                 
          
                 let circle = SKShapeNode(circleOfRadius: CGFloat(10 * multiplicador))
+                circle.lineWidth = 0
                 let object = ObjectsModel(
                     shape: circle,
                     shapeColor: color[j],

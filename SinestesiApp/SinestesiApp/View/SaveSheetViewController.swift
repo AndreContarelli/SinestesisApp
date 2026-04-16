@@ -14,7 +14,12 @@ class SaveSheetViewController: UIViewController{
     
     let dataModel = DataModel.shared
     
-    let textField = UITextField()
+    let textField: UITextField = {
+        let text = UITextField()
+        text.frame = CGRect(x: 0, y: 0, width: 335, height: 48)
+        text.text
+        return text
+    }()
     
     var locationManager: CLLocationManager? = CLLocationManager()
     
@@ -57,7 +62,8 @@ class SaveSheetViewController: UIViewController{
     let label: UILabel = {
         let label = UILabel()
         label.text = "Dê um nome para sua\nexperiência"
-        label.font = UIFont.systemFont(ofSize: 22, weight: .semibold)
+        label.font = UIFont.systemFont(ofSize: 22, weight: .bold)
+        label.textColor = .yellowNeutro
         label.textAlignment = .left
         label.numberOfLines = 2
         label.lineBreakMode = .byWordWrapping
@@ -145,7 +151,7 @@ class SaveSheetViewController: UIViewController{
         navigationController?.popToRootViewController(animated: true)
     }
     func setupTextField(){
-//        textField.frame = CGSize(width: <#T##CGFloat#>, height: <#T##CGFloat#>)
+
         
         self.view.addSubview(textField)
         textField.placeholder = "Digite seu texto aqui"
@@ -154,13 +160,13 @@ class SaveSheetViewController: UIViewController{
         textField.autocorrectionType = .no
         textField.keyboardType = .default
         textField.returnKeyType = .done
-        textField.font = UIFont.systemFont(ofSize: 20)
+        textField.font = UIFont.systemFont(ofSize: 17)
         
         textField.layer.cornerRadius = 12
         textField.clipsToBounds = true
         
-        textField.textColor = .cyan
-        textField.backgroundColor = .gray
+        textField.textColor = .blueNeutro
+        textField.backgroundColor = .textBackground
         textField.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([
@@ -176,8 +182,8 @@ class SaveSheetViewController: UIViewController{
         
         label.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
-            label.topAnchor.constraint(equalTo: closeButton.topAnchor, constant: 60),
-            label.leadingAnchor.constraint(equalTo: closeButton.leadingAnchor, constant: 20),
+            label.topAnchor.constraint(equalTo: closeButton.topAnchor, constant: 80),
+            label.leadingAnchor.constraint(equalTo: closeButton.leadingAnchor, constant: 10),
         ])
     }
     

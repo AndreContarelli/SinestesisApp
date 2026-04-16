@@ -10,7 +10,7 @@ import SpriteKit
 
 class SynesthesiaScene: SKScene {
     var circle = SKShapeNode(circleOfRadius: 70)
-    var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40))
+    var square = SKShapeNode(rectOf: CGSize(width: 40, height: 40), cornerRadius: 20)
     
     var sensorsVM: SensorsViewModel
     var closeButton: SKShapeNode!
@@ -72,7 +72,7 @@ class SynesthesiaScene: SKScene {
     
     func pulseObject(pulseUbject: SKNode, duration: Double ){
         
-        let pulseUp = SKAction.scale(to: 5.0, duration: duration)
+        let pulseUp = SKAction.scale(to: 3.0, duration: duration)
         let pulseDown = SKAction.scale(to: 2.0, duration: duration)
         let pulse = SKAction.sequence([pulseUp, pulseDown])
         let repeatPulse = SKAction.repeatForever(pulse)
@@ -122,7 +122,8 @@ class SynesthesiaScene: SKScene {
     func addOptionObjct(object: ObjectsModel){
         
         let glow = CGFloat(experience.luminosity)
-        object.shape.glowWidth = glow
+        object.shape.glowWidth = glow / 4
+        print("experience luminosity: \(experience.luminosity)")
         
         if object.frequencyValue == .frequencyHigh {
             
@@ -135,7 +136,7 @@ class SynesthesiaScene: SKScene {
             )
             
             object.zPosition = 2
-            object.shape.glowWidth = CGFloat(experience.luminosity) * 20
+//            object.shape.glowWidth = CGFloat(experience.luminosity) / 2/* * 10*/
             
             //            addParticle(object)
         }

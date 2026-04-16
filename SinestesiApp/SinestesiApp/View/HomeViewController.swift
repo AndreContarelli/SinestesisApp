@@ -31,26 +31,44 @@ class HomeViewController: UIViewController {
         searchTextField.delegate = self
         searchTextField.clipsToBounds = true
         searchTextField.textColor = .black
-        searchTextField.backgroundColor = UIColor.white
-        searchTextField.placeholder = "Search"
-        searchTextField.leftView = UIView(frame: CGRect(x: 0,y: 0, width: 10, height: 0))
+        searchTextField.backgroundColor = UIColor.blueNeutro
+        
+        searchTextField.attributedPlaceholder = NSAttributedString(
+            string: "Search",
+            attributes: [
+                .foregroundColor: UIColor.black,
+                .font: UIFont.systemFont(ofSize: 20, weight: .regular)
+            ]
+        )
+        
+        let icon = UIImageView(image: UIImage(systemName: "magnifyingglass"))
+        icon.tintColor = .black
+        icon.contentMode = .scaleAspectFit
+        icon.frame = CGRect(x: 0, y: 0, width: 20, height: 20)
+        
+        let container = UIView(frame: CGRect(x: 0, y: 0, width: 45, height: 20))
+        icon.center = container.center
+        container.addSubview(icon)
+        
+        searchTextField.leftView = container
         searchTextField.leftViewMode = .always
+        
         return searchTextField
-        
-        
     }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         requestPermissions()
         mapView.delegate = self
+        searchTextField.delegate = self
         setMapConstants()
         locationManager = CLLocationManager()
         locationManager?.delegate = self
         locationManager?.requestWhenInUseAuthorization()
         locationManager?.requestLocation()
-
+        
         setupButtonNewSynesthesi()
+        
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
         view.addGestureRecognizer(tap)
@@ -69,7 +87,7 @@ class HomeViewController: UIViewController {
     @objc func dismissKeyboard() {
         view.endEditing(true)
     }
- 
+    
     
     func fetchCoreData(){
         for exp in array{
@@ -152,7 +170,7 @@ class HomeViewController: UIViewController {
         }
         
     }
- 
+    
     
     func addPins(exp: Synesthesia) {
         let synesthesiaPin = SynesthesiaAnnotation()
@@ -165,8 +183,8 @@ class HomeViewController: UIViewController {
         mapView.addAnnotation(synesthesiaPin)
     }
     
-
- 
+    
+    
     func setupButtonNewSynesthesi() {
         view.addSubview(audioButtonNewSynesthesi)
         if #available(iOS 26.0, *) {
@@ -176,8 +194,17 @@ class HomeViewController: UIViewController {
             audioButtonNewSynesthesi.configuration = .filled()
         }
         
-        audioButtonNewSynesthesi.configuration?.baseBackgroundColor = .black
-        audioButtonNewSynesthesi.configuration?.image = UIImage(systemName: "plus")
+        var config = UIButton.Configuration.filled()
+        
+        config.baseBackgroundColor = .blueNeutro
+        config.baseForegroundColor = .black
+        config.image = UIImage(systemName: "plus")
+        
+        config.cornerStyle = .capsule
+        audioButtonNewSynesthesi.configuration = config
+        
+        
+        
         audioButtonNewSynesthesi.addTarget(self, action: #selector(buttonActionNewSynesthesi), for: .touchUpInside)
         
         audioButtonNewSynesthesi.translatesAutoresizingMaskIntoConstraints = false
@@ -262,12 +289,12 @@ extension HomeViewController: UITextFieldDelegate{
 
 
 extension HomeViewController: MKMapViewDelegate {
-
+    
     func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
         
         guard let annotation = view.annotation as? SynesthesiaAnnotation else { return }
         guard let exp = annotation.experience else { return }
-
+        
         let experience = ExperienceModel(
             frequencyHigh: exp.frequencyHigh,
             frequencyMedium: exp.frequencyMedium,
@@ -278,10 +305,10 @@ extension HomeViewController: MKMapViewDelegate {
             longitude: exp.longitude,
             name: exp.name ?? ""
         )
-
+        
         let sinestesiaScene = SynesthesiaViewController(experience: experience)
         navigationController?.pushViewController(sinestesiaScene, animated: true)
-
+        
         mapView.deselectAnnotation(annotation, animated: true)
     }
 }

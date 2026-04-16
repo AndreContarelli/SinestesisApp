@@ -274,6 +274,7 @@ class SynesthesiaScene: SKScene {
                 nav.pushViewController(nextVC, animated: true)
                 runCount = 0
                 timer?.invalidate()
+                timer = nil
             }
         }
         

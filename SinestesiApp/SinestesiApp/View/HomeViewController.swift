@@ -9,7 +9,7 @@ import MapKit
 import UIKit
 import AVFoundation
 
-class HomeViewController: UIViewController {
+class HomeViewController: UIViewController{
     let audioButtonNewSynesthesi = UIButton()
     let audioButtonSearchSynesthesi = UIButton()
     var locationManager: CLLocationManager?
@@ -138,6 +138,7 @@ class HomeViewController: UIViewController {
     func fetchCoreData(){
         for exp in array{
             addPins(exp: exp)
+            
             print("addPin", exp.longitude, exp.latitude)
         }
     }
@@ -361,8 +362,30 @@ extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
         }
 }
 
-
 extension HomeViewController: MKMapViewDelegate {
+
+    internal func mapView(_ mapView: MKMapView, viewFor annotation: MKAnnotation) -> MKAnnotationView? {
+        if annotation is MKUserLocation {
+            return nil
+        }
+
+        
+        var annotationView = mapView.dequeueReusableAnnotationView(withIdentifier: "Synesthesia")
+      
+        if annotationView == nil {
+            annotationView = MKAnnotationView(annotation: annotation, reuseIdentifier:  "Synesthesia")
+        }
+        else{
+            annotationView?.annotation = annotation
+        }
+        let randomN = Int.random(in: 0...2)
+        annotationView?.image = UIImage(named: "pin\(randomN)")
+        
+        return annotationView
+    }
+}
+
+extension HomeViewController {
     
     func mapView(_ mapView: MKMapView, didSelect view: MKAnnotationView) {
         
@@ -386,8 +409,6 @@ extension HomeViewController: MKMapViewDelegate {
         mapView.deselectAnnotation(annotation, animated: true)
     }
 }
-
-
 
 
 

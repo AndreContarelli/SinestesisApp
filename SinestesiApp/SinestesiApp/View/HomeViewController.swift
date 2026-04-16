@@ -257,6 +257,7 @@ class HomeViewController: UIViewController {
             audioButtonNewSynesthesi.heightAnchor.constraint(equalToConstant: 60)
         ])
     }
+    
     func setupButtonSearchSynesthesi() {
         view.addSubview(audioButtonSearchSynesthesi)
         if #available(iOS 26.0, *) {

@@ -22,24 +22,32 @@ class SpeechAudioViewModel {
   
     var timer: Timer?
     var runCount = 0
+    var cancelaTask: Task<Void,Never>?
     
-   
-    
-    @objc func buttonAction() {
-   
-        if monitor.isMonitoring {
-            monitor.stopMonitoring()
-            audioAnalyser.stopAnalyzing()
-            timer?.invalidate()
-        } else {
-            audioAnalyser.startAnalyzing()
-            lightVM.startCamera()
-            timer = Timer.scheduledTimer(timeInterval: 1.0, target: self, selector: #selector(fireTimer), userInfo: nil, repeats: true)
-            Task { await monitor.startMonitoring() }
-        }
+    func stop(){
+        cancelaTask?.cancel()
+        timer?.invalidate()
+        runCount = 0
+        monitor.stopMonitoring()
+        audioAnalyser.stopAnalyzing()
         
+        
+        
+        print("pediu pra parar, parou!")
     }
-
+    
+        @objc func buttonAction() {
+    
+                stop()
+                audioAnalyser.startAnalyzing()
+                lightVM.startCamera()
+                timer = Timer.scheduledTimer(timeInterval: 1.0, target: self, selector: #selector(fireTimer), userInfo: nil, repeats: true)
+            self.cancelaTask = Task { await monitor.startMonitoring() }
+            
+    
+        }
+    
+    
     @objc func fireTimer() -> [Float] {
         runCount += 1
         print(runCount)

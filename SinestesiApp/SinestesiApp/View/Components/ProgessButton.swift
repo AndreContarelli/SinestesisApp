@@ -17,6 +17,7 @@ class ProgressButton: UIView{
     private var tracklayer = CAShapeLayer()
     
     var onTap: (() -> Void)?
+    var onTap2: (() -> Void)?
     
     let button = UIButton()
     
@@ -175,24 +176,44 @@ class ProgressButton: UIView{
         diamond.centerXAnchor.constraint(equalTo: button.centerXAnchor).isActive = true
         diamond.centerYAnchor.constraint(equalTo: button.centerYAnchor).isActive = true
         
-        button.addTarget(self, action: #selector(didTap), for: .touchDown)
-        didTap()
-        
+        //button.addTarget(self, action: #selector(didTap), for: .touchDown)
+        //didTap()
         //button.addAction(act, for: .touchUpInside)
         
-        button.addTarget(self, action: #selector(handleTouchDown), for: .touchDown)
-        button.addTarget(self, action: #selector(handleTouchUp), for: [.touchUpInside, .touchUpOutside, .touchCancel])
+//        button.addTarget(self, action: #selector(touchDownFunc), for: .touchDown)
+//        button.addTarget(self, action: #selector(touchUp), for: [.touchUpInside, .touchUpOutside, .touchCancel])
+        
+        let press = UILongPressGestureRecognizer(target: self, action: #selector (pressFunc))
+        press.minimumPressDuration = 0.3
+        self.addGestureRecognizer(press)
+        
+        
         addSubview(button)
         
     }
-    @objc func handleTouchDown() {
-        onTap?()
-        //startAnimation()
-        setProgressWithAnimation(duration: 10)
-    }
-    @objc func handleTouchUp() {
+    
+    
+    @objc func pressFunc(_ gesture: UILongPressGestureRecognizer){
+        if gesture.state == .began{
+            setProgressWithAnimation(duration: 10)
+            onTap!()
+        }else if gesture.state == .ended || gesture.state == .cancelled
+        {
         stopAnimation()
+        onTap2?()
+        }
         
+    }
+    
+    @objc func touchDownFunc() {
         
+        //startAnimation()
+        setProgressWithAnimation(duration: 12)
+        didTap()
+        onTap?()
+    }
+    @objc func touchUp() {
+        stopAnimation()
+        onTap2?()
     }
 }

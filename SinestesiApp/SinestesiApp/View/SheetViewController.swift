@@ -51,6 +51,7 @@ class SheetViewController: UIViewController {
     
     
     func iniciarTimer() {
+        timer?.invalidate()
         if buttonClick{
             timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) {
                 [weak self] (timer) in
@@ -105,6 +106,17 @@ class SheetViewController: UIViewController {
             self.speechAVM.buttonAction()
             self.buttonClick = true
             self.iniciarTimer()
+        }
+        
+        circleOnSceneView.onTap2 = { [weak self] in
+            guard let self = self else { return }
+            
+            self.speechAVM.stop()
+            timer?.invalidate()
+            self.timer = nil
+            self.segundos = 12
+            self.buttonClick = false
+            print("dedo levantado")
         }
     }
     

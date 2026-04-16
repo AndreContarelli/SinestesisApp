@@ -257,7 +257,7 @@ class SynesthesiaScene: SKScene {
     @objc func openSaveSheet() {
         runCount += 1
 
-        if runCount == 3 && !isCoreData{
+        if runCount == 5 && !isCoreData{
             if let nav = self.view?.window?.rootViewController as? UINavigationController {
                 let nextVC = SaveSheetViewController(
                     nameExp: experience.name,

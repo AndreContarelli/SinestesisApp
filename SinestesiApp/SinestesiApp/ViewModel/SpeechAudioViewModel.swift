@@ -32,8 +32,6 @@ class SpeechAudioViewModel {
         audioAnalyser.stopAnalyzing()
         
         
-        
-        print("pediu pra parar, parou!")
     }
     
         @objc func buttonAction() {

@@ -30,8 +30,7 @@ class SpeechAudioViewModel {
         runCount = 0
         monitor.stopMonitoring()
         audioAnalyser.stopAnalyzing()
-        
-        
+
     }
     
         @objc func buttonAction() {

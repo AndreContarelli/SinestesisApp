@@ -41,7 +41,7 @@ class ProgressButton: UIView{
         button.center = CGPoint(x: bounds.midX, y: bounds.midY)
     }
     
-    var setProgressColor: UIColor = UIColor.blue {
+    var setProgressColor: UIColor = UIColor.clear {
         didSet {
             progressLayer.strokeColor = setProgressColor.cgColor
         }
@@ -117,7 +117,9 @@ class ProgressButton: UIView{
         //animation.strokeColor = UIColor.black.cgColor
         print("chegou aqui")
         progressLayer.strokeEnd = 0
+        progressLayer.strokeColor = UIColor.blueNeutro.cgColor
         progressLayer.add(animation, forKey: "animateCircle")
+        
         
     }
     
@@ -137,7 +139,7 @@ class ProgressButton: UIView{
     
     
     func addButton(){
-        let config = UIImage.SymbolConfiguration(pointSize: 60, weight: .bold, scale: .medium)
+        let config = UIImage.SymbolConfiguration(pointSize: 60, weight: .bold, scale: .small)
         let img = UIImage(systemName: "microphone.fill", withConfiguration: config)
         
         let buttonAcao = UIAction { _ in
@@ -167,14 +169,20 @@ class ProgressButton: UIView{
             button.bringSubviewToFront(imgTopo)
         }
         
+        button.widthAnchor.constraint(equalToConstant: 72).isActive = true
+        button.heightAnchor.constraint(equalToConstant: 72).isActive = true
+        
         button.sendSubviewToBack(diamond)
         diamond.transform = CGAffineTransform(rotationAngle: CGFloat(Double.pi / 4))
-        diamond.backgroundColor = .blue
-        diamond.layer.cornerRadius = 10
+        diamond.backgroundColor = .blueNeutro
+        diamond.layer.cornerRadius = 23
+        
         diamond.widthAnchor.constraint(equalTo: button.widthAnchor).isActive = true
         diamond.widthAnchor.constraint(equalTo: diamond.heightAnchor).isActive = true
         diamond.centerXAnchor.constraint(equalTo: button.centerXAnchor).isActive = true
         diamond.centerYAnchor.constraint(equalTo: button.centerYAnchor).isActive = true
+        
+        
         
         //button.addTarget(self, action: #selector(didTap), for: .touchDown)
         //didTap()

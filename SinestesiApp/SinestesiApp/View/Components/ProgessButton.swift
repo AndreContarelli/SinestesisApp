@@ -57,7 +57,7 @@ class ProgressButton: UIView{
     private var viewCGPath: CGPath? {
         let path = UIBezierPath()
         
-        let size: CGFloat = 60
+        let size: CGFloat = 65
         let midX = bounds.midX
         let midY = bounds.midY
         
@@ -80,9 +80,9 @@ class ProgressButton: UIView{
 //        path.addLine(to: CGPoint(x: bounds.midX - 10, y: bounds.maxY - cornerRadius + 10))
 //        path.addLine(to: CGPoint(x: bounds.minX + cornerRadius - 30, y: bounds.midY ))
 //        path.close()
-//        
+//
 //        return path.cgPath
-//        
+//
 //    }
     
     
@@ -117,7 +117,7 @@ class ProgressButton: UIView{
         //animation.strokeColor = UIColor.black.cgColor
         print("chegou aqui")
         progressLayer.strokeEnd = 0
-        progressLayer.strokeColor = UIColor.blueNeutro.cgColor
+        progressLayer.strokeColor = UIColor.yellowNeutro.cgColor
         progressLayer.add(animation, forKey: "animateCircle")
         
         
@@ -139,8 +139,8 @@ class ProgressButton: UIView{
     
     
     func addButton(){
-        let config = UIImage.SymbolConfiguration(pointSize: 60, weight: .bold, scale: .small)
-        let img = UIImage(systemName: "microphone.fill", withConfiguration: config)
+        //let config = UIImage.SymbolConfiguration(pointSize: 60, weight: .bold, scale: .small)
+        //let img = UIImage(systemName: "mic", withConfiguration: config)
         
         let buttonAcao = UIAction { _ in
             self.didTap()
@@ -155,7 +155,12 @@ class ProgressButton: UIView{
         button.backgroundColor = .clear
         button.titleLabel?.textAlignment = .center
         button.titleLabel?.font = UIFont.boldSystemFont(ofSize: 14)
-        button.setImage(img, for: .normal)
+        //button.setImage(img, for: .normal)
+        let micImage = UIImage(named: "mic")
+        
+        //micImage.frame = CGRect( width: 145, height: 145)
+        button.setBackgroundImage(UIImage(named: "mic"), for: .normal)
+        //button.contentMode = .scaleAspectFill
         button.tintColor = .white
         
         //let diamond = UIView()
@@ -169,12 +174,12 @@ class ProgressButton: UIView{
             button.bringSubviewToFront(imgTopo)
         }
         
-        button.widthAnchor.constraint(equalToConstant: 72).isActive = true
-        button.heightAnchor.constraint(equalToConstant: 72).isActive = true
+        button.widthAnchor.constraint(equalToConstant: 100).isActive = true
+        button.heightAnchor.constraint(equalToConstant: 100).isActive = true
         
         button.sendSubviewToBack(diamond)
         diamond.transform = CGAffineTransform(rotationAngle: CGFloat(Double.pi / 4))
-        diamond.backgroundColor = .blueNeutro
+        diamond.backgroundColor = .clear
         diamond.layer.cornerRadius = 23
         
         diamond.widthAnchor.constraint(equalTo: button.widthAnchor).isActive = true
@@ -192,7 +197,7 @@ class ProgressButton: UIView{
 //        button.addTarget(self, action: #selector(touchUp), for: [.touchUpInside, .touchUpOutside, .touchCancel])
         
         let press = UILongPressGestureRecognizer(target: self, action: #selector (pressFunc))
-        press.minimumPressDuration = 0.3
+        press.minimumPressDuration = 0.1
         self.addGestureRecognizer(press)
         
         
@@ -225,3 +230,4 @@ class ProgressButton: UIView{
         onTap2?()
     }
 }
+

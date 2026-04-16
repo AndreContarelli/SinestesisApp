@@ -25,7 +25,7 @@ class LabelProgressButton: UIView{
         label.translatesAutoresizingMaskIntoConstraints = false
         label.text = "Aperte o botão para gravar o som ambiente e começar a registrar suas experiencias."
         label.textAlignment = .left
-        label.textColor = .yellow
+        label.textColor = .yellowNeutro
         label.font = UIFont(name: "SFPro-Bold", size: 22)
         //label.sizeToFit()
         //label.font = UIFont.systemFont(ofSize: 18)
@@ -45,7 +45,7 @@ class LabelProgressButton: UIView{
         NSLayoutConstraint.activate([
             label.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 20),
             label.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -20),
-//            labelPressButton.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            label.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 40),
             label.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
 //            labelPressButton.widthAnchor.constraint(equalToConstant: 120),
 //            labelPressButton.heightAnchor.constraint(equalToConstant: 120)

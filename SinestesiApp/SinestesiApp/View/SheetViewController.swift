@@ -79,10 +79,7 @@ class SheetViewController: UIViewController {
         NSLayoutConstraint.activate([
             labelPressButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             labelPressButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-//            labelPressButton.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            labelPressButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 40),
-//            labelPressButton.widthAnchor.constraint(equalToConstant: 120),
-//            labelPressButton.heightAnchor.constraint(equalToConstant: 120)
+            labelPressButton.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 72),
         ])
         
         

@@ -230,15 +230,19 @@ class HomeViewController: UIViewController {
     
         var config = UIButton.Configuration.filled()
         
+       
         config.baseBackgroundColor = .blueNeutro
         config.baseForegroundColor = .black
     
-        let symbol = UIImage(systemName: "xmark")
+        let configImage = UIImage.SymbolConfiguration(weight: .bold)
+        let symbol = UIImage(systemName: "xmark", withConfiguration: configImage)
+    
 
 
         if let symbol = symbol, let cgImage = symbol.cgImage {
             let rotatedImage = UIImage(cgImage: cgImage, scale: symbol.scale, orientation: .leftMirrored)
             config.image = rotatedImage
+        
         }
         
         audioButtonNewSynesthesi.configuration = config

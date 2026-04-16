@@ -56,7 +56,7 @@ class SheetViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setupButton()
-        iniciarTimer()
+//        iniciarTimer()
         textLabel()
         
     }
@@ -204,7 +204,7 @@ class SheetViewController: UIViewController {
             ball3.centerXAnchor.constraint(equalTo: ball2.centerXAnchor, constant: 25),
             ball3.centerYAnchor.constraint(equalTo:  view.centerYAnchor),
         ])
-        startPulsingAnimation(viewToPulse: [ball, ball2, ball3], duration: 0.5)
+        startPulsingAnimation(viewToPulse: [ball, ball2, ball3], duration: 0.2)
     }
     
     func startPulsingAnimation(viewToPulse: [UIView], duration: Double) {

@@ -26,7 +26,7 @@ class LabelProgressButton: UIView{
         label.text = "Aperte o botão para gravar o som ambiente e começar a registrar suas experiencias."
         label.textAlignment = .left
         label.textColor = .yellowNeutro
-        label.font = UIFont(name: "SFPro-Bold", size: 22)
+        label.font = UIFont.systemFont(ofSize: 22, weight: .bold)
         //label.sizeToFit()
         //label.font = UIFont.systemFont(ofSize: 18)
         //label.textColor = .yellow

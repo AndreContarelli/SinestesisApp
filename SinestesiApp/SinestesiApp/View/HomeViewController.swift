@@ -7,8 +7,9 @@
 
 import MapKit
 import UIKit
+import AVFoundation
 
-class HomeViewController: UIViewController, UITextFieldDelegate {
+class HomeViewController: UIViewController {
     let audioButtonNewSynesthesi = UIButton()
     let audioButtonSearchSynesthesi = UIButton()
     var locationManager: CLLocationManager?
@@ -41,6 +42,7 @@ class HomeViewController: UIViewController, UITextFieldDelegate {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        requestPermissions()
         mapView.delegate = self
         setMapConstants()
         locationManager = CLLocationManager()
@@ -49,6 +51,10 @@ class HomeViewController: UIViewController, UITextFieldDelegate {
         locationManager?.requestLocation()
 
         setupButtonNewSynesthesi()
+        
+        let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        view.addGestureRecognizer(tap)
+        
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -59,9 +65,11 @@ class HomeViewController: UIViewController, UITextFieldDelegate {
         fetchCoreData()
     }
     
+    
+    @objc func dismissKeyboard() {
+        view.endEditing(true)
+    }
  
-    
-    
     
     func fetchCoreData(){
         for exp in array{
@@ -202,6 +210,27 @@ class HomeViewController: UIViewController, UITextFieldDelegate {
             audioButtonSearchSynesthesi.heightAnchor.constraint(equalToConstant: 50)
         ])
     }
+    
+    func requestLocation() {
+        locationManager = CLLocationManager()
+        locationManager?.requestWhenInUseAuthorization()
+    }
+    
+    func requestMicrophone() {
+        AVAudioSession.sharedInstance().requestRecordPermission { granted in
+        }
+    }
+    
+    func requestCamera() {
+        AVCaptureDevice.requestAccess(for: .video) { granted in
+        }
+    }
+    
+    func requestPermissions() {
+        requestLocation()
+        requestMicrophone()
+        requestCamera()
+    }
 }
 
 extension HomeViewController: CLLocationManagerDelegate{
@@ -216,6 +245,21 @@ extension HomeViewController: CLLocationManagerDelegate{
         print(error)
     }
 }
+
+
+extension HomeViewController: UITextFieldDelegate{
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        let text = textField.text ?? ""
+        if !text.isEmpty {
+            textField.resignFirstResponder()
+            print(text)
+            findNearbyPlaces(by: text, name: "")
+        }
+        return true
+    }
+}
+
 
 extension HomeViewController: MKMapViewDelegate {
 

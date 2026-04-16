@@ -15,8 +15,9 @@ class HomeViewController: UIViewController {
     var locationManager: CLLocationManager?
     let dataModel = DataModel.shared
     var location: CLLocation = CLLocation(latitude: 0, longitude: 0)
-    
+    let tableView = UITableView()
     var array: [Synesthesia] = []
+    var filteredArray: [Synesthesia] = []
     
     lazy var mapView: MKMapView = {
         let map = MKMapView()
@@ -44,13 +45,9 @@ class HomeViewController: UIViewController {
         let icon = UIImageView(image: UIImage(systemName: "magnifyingglass"))
         icon.tintColor = .black
         icon.contentMode = .scaleAspectFit
-        icon.frame = CGRect(x: 0, y: 0, width: 20, height: 20)
-        
-        let container = UIView(frame: CGRect(x: 0, y: 0, width: 45, height: 20))
-        icon.center = container.center
-        container.addSubview(icon)
-        
-        searchTextField.leftView = container
+        icon.frame = CGRect(x: 0, y: 0, width: 40, height: 20)
+
+        searchTextField.leftView = icon
         searchTextField.leftViewMode = .always
         
         return searchTextField
@@ -61,6 +58,8 @@ class HomeViewController: UIViewController {
         requestPermissions()
         mapView.delegate = self
         searchTextField.delegate = self
+        tableView.delegate = self
+        tableView.dataSource = self
         setMapConstants()
         locationManager = CLLocationManager()
         locationManager?.delegate = self
@@ -68,12 +67,16 @@ class HomeViewController: UIViewController {
         locationManager?.requestLocation()
         
         setupButtonNewSynesthesi()
+        setupTableView()
         
         
         let tap = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
+        tap.cancelsTouchesInView = false
         view.addGestureRecognizer(tap)
+        searchTextField.addTarget(self, action: #selector(textDidChange), for: .editingChanged)
         
     }
+
     
     override func viewDidAppear(_ animated: Bool) {
         self.dataModel.getSynesthesia()
@@ -83,9 +86,46 @@ class HomeViewController: UIViewController {
         fetchCoreData()
     }
     
+    @objc func textDidChange() {
+        let text = searchTextField.text?.lowercased() ?? ""
+        
+        if text.isEmpty {
+            tableView.isHidden = true
+            return
+        }
+        
+        filteredArray = array.filter {
+            $0.name?.lowercased().contains(text) ?? false
+        }
+        
+        tableView.reloadData()
+        tableView.isHidden = filteredArray.isEmpty
+    }
+    
     
     @objc func dismissKeyboard() {
         view.endEditing(true)
+    }
+    
+    func setupTableView(){
+        tableView.backgroundColor = .blueNeutro
+        tableView.layer.cornerRadius = 20
+        
+        view.addSubview(tableView)
+
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+
+        NSLayoutConstraint.activate([
+            tableView.topAnchor.constraint(equalTo: searchTextField.bottomAnchor, constant: 10),
+            tableView.leadingAnchor.constraint(equalTo: searchTextField.leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: searchTextField.trailingAnchor),
+            tableView.heightAnchor.constraint(equalToConstant: 200)
+        ])
+        
+    
+        tableView.isHidden = true
+        view.bringSubviewToFront(tableView)
+        view.bringSubviewToFront(searchTextField)
     }
     
     
@@ -96,22 +136,6 @@ class HomeViewController: UIViewController {
         }
     }
     @objc func buttonActionNewSynesthesi(button: UIButton) {
-        //guard let newLocation = userLocation.location else { return }
-        //mapView.addAnnotation()
-        //        guard let vc = getTopViewController() else { return }
-        
-        //        let saveVC = SheetViewController()
-        //
-        //
-        //        saveVC.modalPresentationStyle = .pageSheet
-        //
-        //        if let sheet = saveVC.sheetPresentationController {
-        //            sheet.detents = [.medium(), .large()]
-        //            sheet.selectedDetentIdentifier = .large
-        //            sheet.prefersGrabberVisible = true
-        //        }
-        //
-        //        present(saveVC, animated: true)
         
         let sinestesiaScene = SheetViewController()
         navigationController?.pushViewController(sinestesiaScene, animated: true)
@@ -125,6 +149,7 @@ class HomeViewController: UIViewController {
     func setMapConstants(){
         view.addSubview(searchTextField)
         view.addSubview(mapView)
+        
         view.bringSubviewToFront(searchTextField)
         searchTextField.translatesAutoresizingMaskIntoConstraints = false
         
@@ -285,6 +310,38 @@ extension HomeViewController: UITextFieldDelegate{
         }
         return true
     }
+}
+
+extension HomeViewController: UITableViewDataSource, UITableViewDelegate {
+    
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return filteredArray.count
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        
+        let cell = UITableViewCell()
+        let exp = filteredArray[indexPath.row]
+        
+        
+        cell.textLabel?.text = exp.name
+        cell.textLabel?.textColor = .black
+        cell.backgroundColor = .clear
+        
+        return cell
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+            
+            let exp = filteredArray[indexPath.row]
+            
+            guard let name = exp.name else { return }
+            
+            findNearbyPlaces(by: name, name: "")
+            
+            tableView.isHidden = true
+            searchTextField.resignFirstResponder()
+        }
 }
 
 

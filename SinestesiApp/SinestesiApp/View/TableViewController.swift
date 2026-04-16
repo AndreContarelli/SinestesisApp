@@ -7,7 +7,7 @@
 //
 //import UIKit
 //import MapKit
-//
+// essa view será planos futuros
 //class TableViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
 //    
 //    var tableView: UITableView = UITableView()

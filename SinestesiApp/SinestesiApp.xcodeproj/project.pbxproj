@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		33D2B8ED2F7C421D00358F33 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 33D2B8EB2F7C421D00358F33 /* Assets.xcassets */; };
+		33D2B8EE2F7C421D00358F33 /* SquareParticle.sks in Resources */ = {isa = PBXBuildFile; fileRef = 33D2B8EC2F7C421D00358F33 /* SquareParticle.sks */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		11C53B062F7AE72C005C6FA1 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +32,8 @@
 		11C53AEF2F7AE72A005C6FA1 /* SinestesiApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SinestesiApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		11C53B052F7AE72C005C6FA1 /* SinestesiAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SinestesiAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		11C53B0F2F7AE72C005C6FA1 /* SinestesiAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SinestesiAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		33D2B8EB2F7C421D00358F33 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		33D2B8EC2F7C421D00358F33 /* SquareParticle.sks */ = {isa = PBXFileReference; lastKnownFileType = file.sks; path = SquareParticle.sks; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -78,6 +85,8 @@
 		11C53AE62F7AE72A005C6FA1 = {
 			isa = PBXGroup;
 			children = (
+				33D2B8EB2F7C421D00358F33 /* Assets.xcassets */,
+				33D2B8EC2F7C421D00358F33 /* SquareParticle.sks */,
 				11C53AF12F7AE72A005C6FA1 /* SinestesiApp */,
 				11C53AF02F7AE72A005C6FA1 /* Products */,
 			);
@@ -207,6 +216,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				33D2B8ED2F7C421D00358F33 /* Assets.xcassets in Resources */,
+				33D2B8EE2F7C421D00358F33 /* SquareParticle.sks in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -271,13 +282,18 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4F35V4FS9S;
+				DEVELOPMENT_TEAM = 8S8P228G9V;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Esse app precisa do acesso da sua câmera para capturar a luminosidade do ambiente";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Esse app usa sua localização para guardar no mapa a experiência sinestésica";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses your microphone to read the enviroment ";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -286,12 +302,16 @@
 				PRODUCT_BUNDLE_IDENTIFIER = AndreLima.SinestesiApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -302,13 +322,18 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 4F35V4FS9S;
+				DEVELOPMENT_TEAM = 8S8P228G9V;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SinestesiApp/Info.plist;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Esse app precisa do acesso da sua câmera para capturar a luminosidade do ambiente";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Esse app usa sua localização para guardar no mapa a experiência sinestésica";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses your microphone to read the enviroment ";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -317,12 +342,16 @@
 				PRODUCT_BUNDLE_IDENTIFIER = AndreLima.SinestesiApp;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
